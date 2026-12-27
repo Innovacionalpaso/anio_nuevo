@@ -18,6 +18,7 @@
     font-family: var(--ff-serif); overflow:hidden;
     touch-action: manipulation; -webkit-tap-highlight-color: transparent;
     line-height:1.5; -webkit-font-smoothing: antialiased;
+    -webkit-overflow-scrolling: touch;
   }
   body::before{
     content:''; position:fixed; inset:0;
@@ -42,11 +43,18 @@
     border:2px solid rgba(212,175,55,0.65);
     background:rgba(8,8,12,0.72); color:var(--plata); font-size:21px; cursor:pointer;
     display:flex; align-items:center; justify-content:center;
-    backdrop-filter: blur(8px); box-shadow: 0 0 22px rgba(0,0,0,0.75);
+    box-shadow: 0 0 22px rgba(0,0,0,0.75);
     transition: transform .15s, box-shadow .2s, border-color .2s;
+    transform: translateZ(0);
   }
   #btnMute:hover{ border-color:var(--oro); box-shadow:0 0 26px rgba(212,175,55,0.4); }
   #btnMute:active{ transform:scale(.9); }
+
+  #adminHotspot{
+    position:fixed; top:0; left:0; width:56px; height:56px;
+    z-index:65; background:transparent; cursor:pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
 
   .toast{
     position:fixed; top:70px; left:50%; transform:translateX(-50%) translateY(-10px);
@@ -105,6 +113,7 @@
     color:transparent; -webkit-text-fill-color:transparent;
     filter: drop-shadow(0 0 14px rgba(212,175,55,.4));
     cursor:default; user-select:none;
+    -webkit-user-select:none; -webkit-touch-callout:none;
   }
   .card h1 .year{ letter-spacing:8px; display:block; font-size:.82em; margin-top:4px; }
   .rule{ height:1px; margin:0 auto 18px; width:70%;
@@ -164,6 +173,7 @@
     z-index:5; cursor:pointer; transform-origin: 50% 88%;
     transition: transform .62s cubic-bezier(.2,.9,.3,1.4);
     background:transparent;
+    will-change: transform;
   }
   #svgBat{
     position:absolute; right:20%; top:26%;
@@ -198,7 +208,7 @@
     padding:11px 24px; margin-bottom:10px;
     background:rgba(6,6,10,.66);
     border:1px solid rgba(212,175,55,.42);
-    border-radius:40px; backdrop-filter:blur(8px);
+    border-radius:40px;
     box-shadow:0 0 30px rgba(0,0,0,.7), inset 0 0 18px rgba(212,175,55,.1);
     text-shadow:0 0 18px rgba(255,207,77,.6);
   }
@@ -235,12 +245,13 @@
   #countdownOverlay.active{ display:flex; }
   .big-number{
     position:relative; z-index:2;
-    font-size:clamp(150px, 36vw, 300px);
+    font-size:clamp(130px, 32vw, 280px);
     font-weight:900; line-height:1; color:var(--oro-vivo);
     text-shadow:0 0 60px rgba(255,207,77,.75), 0 0 22px rgba(212,175,55,.9),
                 0 0 120px rgba(255,150,30,.55);
     animation: popNum .95s cubic-bezier(.2,1.4,.4,1) both;
-    will-change: transform, opacity, filter;
+    will-change: transform, opacity;
+    transform: translateZ(0);
   }
   .big-number::after{
     content:''; position:absolute; inset:-18%;
@@ -248,11 +259,11 @@
     animation: ringPulse 1s ease-out infinite;
   }
   .big-number.salida{ animation: salirNum .42s ease-in forwards; }
-  @keyframes salirNum{ to{ opacity:0; transform:scale(.55) translateY(-40px); filter: blur(8px); } }
+  @keyframes salirNum{ to{ opacity:0; transform:scale(.55) translateY(-40px); } }
   .reloj-cuenta{
     position:absolute; z-index:3;
     left:clamp(12px,6vw,54px); bottom:clamp(26px,9vh,74px);
-    width:clamp(76px,17vw,130px); height:auto; pointer-events:none;
+    width:clamp(70px,15vw,120px); height:auto; pointer-events:none;
     filter: drop-shadow(0 10px 24px rgba(0,0,0,.75));
     animation: aparecerReloj .7s ease both;
   }
@@ -264,20 +275,21 @@
   @keyframes aparecerReloj{ from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:none;} }
 
   #screen-burn{
-    background: radial-gradient(ellipse at 50% 90%, rgba(70,14,0,.45), rgba(4,2,2,.92) 72%);
+    background: radial-gradient(ellipse at 50% 50%, rgba(70,14,0,.45), rgba(4,2,2,.92) 72%);
   }
   #burnWrap{
-    position:relative; z-index:6;
+    position:absolute; top:50%; left:50%;
     width:min(64vw, 300px); height:auto;
-    transform-origin:50% 85%;
+    transform-origin:50% 50%;
     background:transparent;
     -webkit-clip-path: inset(0 0 0 0);
     clip-path: inset(0 0 0 0);
     transition: clip-path 2.6s cubic-bezier(.4,0,.6,1);
+    will-change: transform, clip-path;
   }
   #burnWrap.quemando{
-    clip-path: inset(0 0 55% 0);
-    -webkit-clip-path: inset(0 0 55% 0);
+    clip-path: inset(0 0 35% 0);
+    -webkit-clip-path: inset(0 0 35% 0);
   }
   #svgPuppetBurn{
     display:block; width:100%; height:auto;
@@ -286,9 +298,9 @@
     transition: opacity 2.2s ease, transform 2.2s ease, filter 1.4s ease;
   }
   #svgPuppetBurn.quemando{
-    opacity:.70;
-    transform: scale(.90) rotate(3deg);
-    filter: saturate(1.6) brightness(1.15) sepia(.25) hue-rotate(-14deg);
+    opacity:.80;
+    transform: scale(.95) rotate(2deg);
+    filter: saturate(1.5) brightness(1.15) sepia(.2) hue-rotate(-12deg);
   }
   #burnWrap::after{
     content:''; position:absolute; left:0; right:0; bottom:0; height:24px;
@@ -304,6 +316,7 @@
     padding:30px 20px; text-align:center;
     transform-origin:center center;
     animation: fadeInFinal 1s cubic-bezier(.22,1,.36,1) both;
+    will-change: transform;
   }
   .final-content.mode-breathing{ animation: fadeInFinal 1s cubic-bezier(.22,1,.36,1) both, breathing 3.4s ease-in-out 1s infinite; }
   .final-content.mode-heartbeat{ animation: fadeInFinal 1s cubic-bezier(.22,1,.36,1) both, heartbeat 1.4s ease-in-out 1s infinite; }
@@ -325,7 +338,7 @@
   .final-content.mode-arrive.speed-fast{ animation-duration: 1.2s, 3s; }
 
   .final-content h1{
-    font-size:clamp(29px, 7.6vw, 47px); letter-spacing:5px; margin-bottom:14px; font-weight:800;
+    font-size:clamp(26px, 7vw, 44px); letter-spacing:4px; margin-bottom:16px; font-weight:800;
     background: linear-gradient(100deg, #b98f1e, #f7e9b0 25%, #ffffff 50%, #f7e9b0 75%, #b98f1e);
     background-size:200% auto;
     -webkit-background-clip:text; background-clip:text;
@@ -333,34 +346,85 @@
     filter: drop-shadow(0 0 26px rgba(212,175,55,.55));
     animation: shimmerText 4.5s linear infinite;
   }
-  .final-content h1 .year{ display:block; font-size:.8em; letter-spacing:9px; }
+  .final-content h1 .year{ display:block; font-size:.8em; letter-spacing:8px; }
+
+  .name-badge{
+    position:relative;
+    display:inline-flex; align-items:center; justify-content:center;
+    gap:14px;
+    margin:6px auto 22px;
+    padding:10px 26px;
+    border-radius:18px;
+    background: linear-gradient(135deg, rgba(212,175,55,.22), rgba(255,207,77,.08));
+    border:2px solid rgba(212,175,55,.65);
+    box-shadow:
+      0 0 28px rgba(212,175,55,.55),
+      0 0 60px rgba(255,207,77,.30),
+      inset 0 0 22px rgba(255,207,77,.16);
+  }
+  .name-badge .ornament{
+    width:22px; height:22px; flex-shrink:0;
+    display:inline-flex; align-items:center; justify-content:center;
+    color:var(--oro-vivo);
+    filter: drop-shadow(0 0 8px rgba(255,207,77,.9));
+    animation: ornamentSpin 6s linear infinite;
+  }
+  .name-badge .ornament svg{ width:100%; height:100%; display:block; }
+  .name-badge .ornament.left{ animation: ornamentPulse 2.4s ease-in-out infinite; }
+  .name-badge .ornament.right{ animation: ornamentPulse 2.4s ease-in-out infinite .9s; }
+  @keyframes ornamentPulse{
+    0%,100%{ opacity:.7; transform: scale(.85) rotate(0deg); }
+    50%{ opacity:1; transform: scale(1.15) rotate(45deg); }
+  }
+  @keyframes ornamentSpin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+  }
+
   .final-content h2{
-    font-size:clamp(32px, 8.2vw, 56px); color:#fff; margin-bottom:18px; font-weight:900;
-    letter-spacing:1.5px;
-    text-shadow:0 0 28px rgba(255,255,255,.55), 0 0 12px rgba(255,255,255,.4), 0 0 48px rgba(212,175,55,.55);
-    animation: glowName 2.8s ease-in-out infinite; line-height:1.15; word-break:break-word;
+    position:relative;
+    font-size:clamp(38px, 11vw, 72px);
+    color:#fff; margin:0; font-weight:900; letter-spacing:2px;
+    line-height:1.1; word-break:break-word;
+    display:inline-block;
+    text-shadow:
+      0 0 18px rgba(255,255,255,.9),
+      0 0 38px rgba(255,207,77,.95),
+      0 0 70px rgba(212,175,55,.8),
+      0 2px 0 rgba(0,0,0,.35);
+    animation: glowName 2.8s ease-in-out infinite;
   }
   .final-content h2 small{
-    display:block; font-size:.30em; letter-spacing:6px; color:var(--oro);
-    font-weight:600; margin-bottom:10px; text-transform:uppercase;
-    text-shadow:0 0 14px rgba(212,175,55,.5);
+    display:block; font-size:.24em; letter-spacing:5px; color:var(--oro);
+    font-weight:600; margin-bottom:8px; text-transform:uppercase;
+    text-shadow:0 0 14px rgba(212,175,55,.7);
+    -webkit-text-fill-color: var(--oro);
+  }
+  .final-content h2 #finalName{
+    background: linear-gradient(100deg, #ffffff 0%, #ffe9a8 25%, #fff 50%, #ffe9a8 75%, #ffffff 100%);
+    background-size:200% auto;
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation: shimmerText 3.5s linear infinite;
+    display:inline-block;
   }
   .final-content p.mensaje{
-    font-size:clamp(15px, 4vw, 20px); line-height:1.9; color:#f2eee4;
+    font-size:clamp(14px, 3.8vw, 19px); line-height:1.85; color:#f2eee4;
     margin:0 auto 20px; max-width:min(92vw,470px);
     text-shadow:0 0 18px rgba(0,0,0,.9);
   }
   .final-content p.desde{
-    font-size:clamp(15px,3.8vw,19px); color:var(--oro-claro); font-weight:800;
-    letter-spacing:3px; margin-bottom:32px; text-shadow:0 0 20px rgba(212,175,55,.55);
+    font-size:clamp(14px,3.6vw,18px); color:var(--oro-claro); font-weight:800;
+    letter-spacing:2.5px; margin-bottom:26px; text-shadow:0 0 20px rgba(212,175,55,.55);
   }
-  .final-actions{ display:flex; flex-direction:column; gap:13px; }
+  .final-actions{ display:flex; flex-direction:column; gap:12px; }
   .btn-final{
     display:flex; align-items:center; justify-content:center; gap:11px;
-    border:none; border-radius:15px; padding:16px 28px;
-    font-family:inherit; font-size:clamp(14px,3.5vw,17px); font-weight:800;
+    border:none; border-radius:15px; padding:15px 26px;
+    font-family:inherit; font-size:clamp(13px,3.4vw,16px); font-weight:800;
     letter-spacing:1.4px; text-transform:uppercase; cursor:pointer;
     transition: transform .15s, box-shadow .2s, filter .15s;
+    transform: translateZ(0);
   }
   .btn-repeat{
     background:linear-gradient(135deg,#f7e9b0,var(--oro) 50%,var(--oro-oscuro));
@@ -378,7 +442,7 @@
   #adminPanel{
     position:fixed; inset:0; z-index:100; display:none;
     align-items:center; justify-content:center;
-    background:rgba(3,3,6,.86); backdrop-filter: blur(10px); padding:20px;
+    background:rgba(3,3,6,.86); padding:20px;
   }
   #adminPanel.active{ display:flex; }
   .admin-box{
@@ -387,6 +451,7 @@
     border:1.5px solid rgba(212,175,55,0.85); border-radius:18px;
     padding:24px 20px; box-shadow:0 0 60px rgba(212,175,55,.35), 0 30px 60px rgba(0,0,0,.8);
     max-height:92vh; overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
   }
   .admin-box h3{
     color:var(--oro-vivo); font-size:17px; letter-spacing:2px;
@@ -404,6 +469,7 @@
     background:rgba(6,6,10,.8); color:#fff;
     font-family:inherit; font-size:13.5px; outline:none;
     transition: border-color .2s, box-shadow .2s;
+    -webkit-appearance:none; appearance:none;
   }
   .admin-field textarea{ resize:vertical; min-height:60px; line-height:1.5; }
   .admin-field input:focus, .admin-field textarea:focus, .admin-field select:focus{
@@ -423,6 +489,7 @@
     font-family:inherit; font-size:12.5px; font-weight:800;
     letter-spacing:1.1px; text-transform:uppercase; cursor:pointer;
     transition: transform .15s, filter .15s, box-shadow .2s;
+    -webkit-tap-highlight-color: transparent;
   }
   .btn-admin.primary{
     background:linear-gradient(135deg,#f7e9b0,var(--oro) 50%,var(--oro-oscuro));
@@ -499,10 +566,10 @@
   @keyframes pulseSello{ 0%,100%{transform:scale(1); box-shadow:0 0 26px rgba(212,175,55,.4), inset 0 0 16px rgba(212,175,55,.25);} 50%{transform:scale(1.07); box-shadow:0 0 40px rgba(212,175,55,.75), inset 0 0 22px rgba(212,175,55,.4);} }
   @keyframes shine{ 0%{left:-60%;} 55%,100%{left:130%;} }
   @keyframes blinkDot{ 0%,100%{opacity:.45; transform:scale(1);} 50%{opacity:1; transform:scale(1.4);} }
-  @keyframes popNum{ 0%{opacity:0; transform:scale(.35) rotate(-8deg); filter:blur(10px);} 55%{opacity:1; transform:scale(1.12) rotate(2deg); filter:blur(0);} 100%{opacity:1; transform:scale(1) rotate(0deg);} }
+  @keyframes popNum{ 0%{opacity:0; transform:scale(.35) rotate(-8deg);} 55%{opacity:1; transform:scale(1.12) rotate(2deg);} 100%{opacity:1; transform:scale(1) rotate(0deg);} }
   @keyframes ringPulse{ 0%{transform:scale(.85); opacity:.7;} 100%{transform:scale(1.25); opacity:0;} }
   @keyframes shimmerText{ to{ background-position:200% center;} }
-  @keyframes glowName{ 0%,100%{ text-shadow:0 0 24px rgba(255,255,255,.45), 0 0 40px rgba(212,175,55,.45);} 50%{ text-shadow:0 0 42px rgba(255,255,255,.9), 0 0 70px rgba(212,175,55,.8);} }
+  @keyframes glowName{ 0%,100%{ text-shadow:0 0 24px rgba(255,255,255,.55), 0 0 40px rgba(212,175,55,.45);} 50%{ text-shadow:0 0 46px rgba(255,255,255,.95), 0 0 80px rgba(212,175,55,.9);} }
   @keyframes idleBreath{ 0%,100%{ transform: translateY(0) rotate(0deg);} 50%{ transform: translateY(-4px) rotate(-.7deg);} }
   #idleGroup{ transform-origin:50% 100%; animation: idleBreath 4.5s ease-in-out infinite; }
   @keyframes swayLeaf{ 0%,100%{ transform: translate(var(--tx),var(--ty)) rotate(var(--r)) scale(var(--s,1)); } 50%{ transform: translate(var(--tx), calc(var(--ty) + 8px)) rotate(calc(var(--r) + 11deg)) scale(var(--s,1)); } }
@@ -517,6 +584,19 @@
     .sello{ width:52px; height:52px; margin-bottom:14px; }
     .sello svg{ width:26px; height:26px; }
   }
+
+  @media (max-width: 768px){
+    #screen-main.counting .escena{ filter: brightness(.45); }
+    #btnMute{ backdrop-filter: none; }
+    .counter{ backdrop-filter: none; }
+    .card{ box-shadow: 0 0 30px rgba(212,175,55,0.20), 0 20px 40px rgba(0,0,0,0.6); }
+    .reloj-cuenta{ filter: none; }
+    #burnWrap::after{ filter: none; }
+    .final-content h1{ filter: none; }
+    .name-badge{ box-shadow: 0 0 18px rgba(212,175,55,.45), inset 0 0 14px rgba(255,207,77,.14); }
+    #burnWrap{ filter: none; }
+  }
+
   @media (prefers-reduced-motion: reduce){
     *, *::before, *::after{
       animation-duration:.01ms !important; animation-iteration-count:1 !important;
@@ -531,6 +611,7 @@
 <body>
 
 <button id="btnMute" aria-label="Silenciar o activar sonido">🔊</button>
+<div id="adminHotspot" aria-hidden="true"></div>
 <div id="toast" class="toast"></div>
 <canvas id="bgStars" class="layer behind"></canvas>
 
@@ -904,7 +985,21 @@
   <canvas id="layerConfetti" class="layer"></canvas>
   <div class="final-content" id="finalContent">
     <h1>¡Feliz Año<span class="year" id="anioFinal">2027</span></h1>
-    <h2><small>Para ti</small><span id="finalName"></span></h2>
+    <div class="name-badge">
+      <span class="ornament left" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" fill="currentColor" fill-opacity=".35"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+        </svg>
+      </span>
+      <h2><small>Para ti</small><span id="finalName"></span></h2>
+      <span class="ornament right" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" fill="currentColor" fill-opacity=".35"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+        </svg>
+      </span>
+    </div>
     <p class="mensaje" id="finalMensaje"></p>
     <p class="desde" id="finalDesde"></p>
     <div class="final-actions">
@@ -929,6 +1024,12 @@
     <div class="admin-field">
       <label for="adminMsg">Mensaje (opcional)</label>
       <textarea id="adminMsg" placeholder="Mensaje motivador..." maxlength="300"></textarea>
+    </div>
+
+    <div class="admin-section-title">Mensaje de WhatsApp</div>
+    <div class="admin-field">
+      <label for="adminWhatsMsg">Texto (usa {destinatario}, {autor}, {enlace})</label>
+      <textarea id="adminWhatsMsg" placeholder="Texto con emoticones..." maxlength="500"></textarea>
     </div>
 
     <div class="admin-section-title">Animación del mensaje final</div>
@@ -1008,6 +1109,10 @@
       <label for="adminSong">Canción</label>
       <select id="adminSong">
         <option value="./abriendo_puertas.ogg">./abriendo_puertas.ogg</option>
+        <option value="./anio_viejo_01.ogg">./anio_viejo_01.ogg</option>
+        <option value="./anio_viejo_02.ogg">./anio_viejo_02.ogg</option>
+        <option value="./que_se_queme.ogg">./que_se_queme.ogg</option>
+        <option value="./tres_deseos.ogg">./tres_deseos.ogg</option>
       </select>
     </div>
     <div class="admin-field">
@@ -1040,11 +1145,18 @@ const CONFIG = {
   destinatario: 'Amigo',
   autor: 'Bayron',
   mensajeMotivador: 'Que este 2027 traiga salud, amor, prosperidad y la fuerza para cumplir cada uno de tus sueños. ¡Muchos éxitos en este nuevo ciclo que comienza!',
-  mensajeWhatsApp: '¡Feliz Año Nuevo 2027! Te envío un cariñoso saludo y mis mejores deseos para este año que comienza.',
+  /* Mensaje de WhatsApp predeterminado con emojis y placeholders.
+     La codificación para wa.me se hace en enviarWhatsApp() con
+     api.whatsapp.com/send (no wa.me) para preservar emojis fuera del BMP. */
+  mensajeWhatsApp: '🎉✨ ¡Feliz Año Nuevo {destinatario}! 🥂🎆\n\n💌 Te comparto esta carta especial para que la abras y veas el mensaje con mucho afecto de {autor}. 👉 Accede aquí: {enlace}\n\n🌟 Con los más sinceros deseos de un próspero Año Nuevo 2027 para ti, {destinatario}. 🎊🥳\n\n— De parte de {autor} 💛',
   anio: 2027,
   rutaAudio: './abriendo_puertas.ogg',
   cancionesConocidas: [
     './abriendo_puertas.ogg',
+    './anio_viejo_01.ogg',
+    './anio_viejo_02.ogg',
+    './que_se_queme.ogg',
+    './tres_deseos.ogg',
     './feliz_anio.ogg',
     './feliz_anio_nuevo.ogg',
     './anio_nuevo.ogg',
@@ -1052,10 +1164,7 @@ const CONFIG = {
     './fuegos.ogg',
     './musica.ogg',
     './cancion.ogg',
-    './fondo.ogg',
-    './abriendo_puertas.mp3',
-    './feliz_anio.mp3',
-    './anio_nuevo.mp3'
+    './fondo.ogg'
   ],
   vozConteo: true,
   animMode: 'breathing',
@@ -1070,8 +1179,9 @@ let RUTA_AUDIO = String(CONFIG.rutaAudio || './abriendo_puertas.ogg').trim();
 let DESTINATARIO = (CONFIG.destinatario && String(CONFIG.destinatario).trim()) || null;
 let AUTOR = (CONFIG.autor && String(CONFIG.autor).trim()) || 'Alguien que te aprecia';
 let MENSAJE_MOTIVADOR = CONFIG.mensajeMotivador || '';
-const MENSAJE_WA = CONFIG.mensajeWhatsApp || '¡Feliz Año Nuevo 2027!';
+let MENSAJE_WA = CONFIG.mensajeWhatsApp || '';
 const NS_SVG = 'http://www.w3.org/2000/svg';
+const isMobile = window.matchMedia('(max-width: 768px)').matches;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ANIM_MODE = CONFIG.animMode || 'breathing';
 let ANIM_SPEED = CONFIG.animSpeed || 'normal';
@@ -1111,9 +1221,11 @@ function leerDatosDeURL(){
     const d = params.get('d'), a = params.get('a'), m = params.get('m');
     const an = params.get('an'), sp = params.get('sp');
     const fxs = params.get('fxs'), fxa = params.get('fxa'), sng = params.get('s');
+    const w = params.get('w');
     if(d){ const v = b64Decode(d); if(v){ DESTINATARIO = v; aplicado = true; } }
     if(a){ const v = b64Decode(a); if(v){ AUTOR = v; aplicado = true; } }
     if(m){ const v = b64Decode(m); if(v){ MENSAJE_MOTIVADOR = v; aplicado = true; } }
+    if(w){ const v = b64Decode(w); if(v){ MENSAJE_WA = v; aplicado = true; } }
     if(an){ ANIM_MODE = an; aplicado = true; }
     if(sp){ ANIM_SPEED = sp; aplicado = true; }
     if(fxs){ FX_SHAPE = fxs; aplicado = true; }
@@ -1298,7 +1410,7 @@ function sfxSilbido(){
   }catch(e){}
 }
 
-/* ====== 16 SONIDOS DE EXPLOSIÓN ====== */
+/* ====== SONIDOS DE EXPLOSIÓN ====== */
 function sfxExpNormal(){
   if(!audioCtx || muted || !audioOn) return;
   const t = audioCtx.currentTime;
@@ -1438,7 +1550,6 @@ function sfxMixtoAleatorio(){
   const opciones = [sfxExpNormal, sfxBoomGrave, sfxCrackAgudo, sfxPopBrillante, sfxDobleEstampido, sfxEco, sfxCampana, sfxExplosionMetalica, sfxTrompeta, sfxTorbellino];
   opciones[Math.floor(Math.random()*opciones.length)]();
 }
-
 function sonidoPorSeleccion(){
   switch(FX_SOUND){
     case 'boom_grave': sfxBoomGrave(); break;
@@ -1532,13 +1643,15 @@ function stopAmbient(){ clearTimeout(ambientTimer); ambientTimer=null; }
    ================================================================ */
 const cStars = $('#bgStars');
 const stars = [];
-for(let i=0;i<170;i++){
+const N_STARS = isMobile ? 80 : 170;
+for(let i=0;i<N_STARS;i++){
   stars.push({ x:Math.random(), y:Math.random(), r:0.5+Math.random()*1.9,
                p:Math.random()*Math.PI*2, s:0.12+Math.random()*0.4,
                gold: Math.random()<0.3 });
 }
 const motas = [];
-for(let i=0;i<26;i++) motas.push(nuevaMota());
+const N_MOTAS = isMobile ? 12 : 26;
+for(let i=0;i<N_MOTAS;i++) motas.push(nuevaMota());
 function nuevaMota(){
   return { x:Math.random(), y:Math.random()+1, r:1+Math.random()*2.4,
            v:0.00006+Math.random()*0.00016, w:Math.random()*Math.PI*2, a:0.25+Math.random()*0.5 };
@@ -1550,7 +1663,7 @@ function drawStars(ctx, w, h, time){
     ctx.globalAlpha = tw;
     ctx.fillStyle = s.gold ? '#ffd97a' : '#eaf2ff';
     ctx.beginPath(); ctx.arc(s.x*w, s.y*h, s.r, 0, 6.283); ctx.fill();
-    if(s.r>1.6){
+    if(s.r>1.6 && !isMobile){
       ctx.globalAlpha = tw*0.28;
       ctx.beginPath(); ctx.arc(s.x*w, s.y*h, s.r*3.4, 0, 6.283); ctx.fill();
     }
@@ -1612,6 +1725,7 @@ clonarMonigoteQuemado();
 
 let parts = [];
 function emitir(x, y, color='#ffe9a8', n=18, power=7){
+  if(isMobile) n = Math.floor(n*0.6);
   for(let i=0;i<n;i++){
     const a = Math.random()*Math.PI*2, sp = Math.random()*power;
     parts.push({ x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-2.5,
@@ -1645,50 +1759,62 @@ function crearOndaChoque(x, y){
 }
 
 /* ================================================================
-   FUEGO 3D — expansión radial desde el centro del monigote
+   FUEGO 3D PROFESIONAL — expansión radial desde el centro del monigote
    ================================================================ */
 const FOCAL = 760;
 let llamas = [];
 let brasas3D = [];
 const camara = { x:0, y:0, tx:0, ty:0 };
 let fireIntensity = 0;
-let fireCenterX = 0.5, fireCenterY = 0.55;  /* centro del monigote en coords normalizadas */
+let fireCenterX = 0.5, fireCenterY = 0.5;
+
+const noiseSeed = Math.random()*1000;
+function fbm(x, y, t){
+  return (
+    Math.sin(x*0.7 + t*0.8 + noiseSeed)*0.5 +
+    Math.sin(y*0.9 + t*1.1 + noiseSeed*1.3)*0.3 +
+    Math.sin((x+y)*0.5 + t*0.6 + noiseSeed*0.7)*0.2
+  );
+}
 
 function crearEscenaFuego(){
   llamas = [];
-  /* Creamos muchas llamas en coordenadas polares relativas al centro del fuego.
-     Cada llama tiene un ángulo y un radio base; el radio de aparición depende de fireIntensity */
-  const N = 90;
+  const N = isMobile ? 55 : 110;
   for(let i=0;i<N;i++){
     const ang = Math.random()*Math.PI*2;
-    const rBase = Math.random();          /* 0..1 distribución del radio */
+    const rBase = Math.random();
     llamas.push({
-      ang: ang,
-      rBase: rBase,                       /* radio donde aparece (0 = centro, 1 = borde) */
-      w: 26 + Math.random()*46,
-      h: 0.10 + Math.random()*0.22,
-      a: 0.7 + Math.random()*0.3,
+      ang: ang, rBase: rBase,
+      w: 24 + Math.random()*52,
+      h: 0.12 + Math.random()*0.28,
+      a: 0.65 + Math.random()*0.35,
       ph: Math.random()*Math.PI*2,
-      sp: 0.7 + Math.random()*1.1,
-      z: -80 + Math.random()*300
+      sp: 0.8 + Math.random()*1.4,
+      z: -100 + Math.random()*340,
+      turbAmp: 0.15 + Math.random()*0.25,
+      turbFreq: 0.5 + Math.random()*1.5,
+      hueShift: Math.random()
     });
   }
+  llamas.sort((a,b)=> b.z - a.z);
   brasas3D = [];
-  for(let i=0;i<70;i++) brasas3D.push(nuevaBrasa3D(true));
+  const NB = isMobile ? 40 : 90;
+  for(let i=0;i<NB;i++) brasas3D.push(nuevaBrasa3D(true));
   fireIntensity = 0;
 }
 function nuevaBrasa3D(init){
   return {
     ang: Math.random()*Math.PI*2,
     rBase: Math.random(),
-    yOff: init ? (Math.random()-0.5)*0.5 : (Math.random()-0.5)*0.5,
-    vy: 0.0020 + Math.random()*0.0042,
+    vy: 0.0015 + Math.random()*0.0040,
     vx: (Math.random()-0.5)*0.0013,
-    life: 0.35 + Math.random()*0.65,
-    dec: 0.0032 + Math.random()*0.006,
-    r: 1.6 + Math.random()*4.5,
-    hue: 12 + Math.random()*46,
-    y: init ? Math.random() : 0
+    life: 0.4 + Math.random()*0.7,
+    dec: 0.0028 + Math.random()*0.0055,
+    r: 1.2 + Math.random()*3.8,
+    hue: 8 + Math.random()*38,
+    bright: 60 + Math.random()*25,
+    y: init ? Math.random() : 0,
+    trail: []
   };
 }
 function tickFuego3D(){
@@ -1699,132 +1825,187 @@ function tickFuego3D(){
   }
   camara.x += (camara.tx - camara.x)*0.055;
   camara.y += (camara.ty - camara.y)*0.055;
-  /* crecimiento de intensidad: de 0 a 1 en ~2.8s (más rápido que antes pero con radio expansivo) */
-  fireIntensity = Math.min(1, fireIntensity + 0.006);
+  fireIntensity = Math.min(1, fireIntensity + 0.0055);
 }
 
 function pintarFuego(ctx, w, h, t, modo){
   ctx.clearRect(0,0,w,h);
   const esFrente = modo === 'front';
-  /* centro del fuego = centro del monigote */
   const cx = w * fireCenterX + camara.x * (esFrente ? 30 : 10);
   const cy = h * fireCenterY + camara.y * (esFrente ? 18 : 6);
   const I = fireIntensity;
-  /* radio de expansión: crece desde 0 hasta cubrir la pantalla */
   const maxR = Math.hypot(w, h) * 0.75;
   const fireRadius = maxR * I;
-  /* escala global de las llamas */
-  const globalScale = 0.30 + I * 1.3;
-  const frontAlpha = esFrente ? 0.45 : 1;
+  const globalScale = 0.30 + I * 1.35;
+  const frontAlpha = esFrente ? 0.42 : 1;
 
   ctx.globalCompositeOperation = 'lighter';
 
-  /* resplandor central que crece con el fuego */
   if(!esFrente){
-    const glowR = Math.max(60, fireRadius * 0.85);
-    const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, glowR);
-    glow.addColorStop(0.00,`rgba(255,200,80,${0.42 * I + 0.10})`);
-    glow.addColorStop(0.25,`rgba(255,140,30,${0.28 * I + 0.06})`);
-    glow.addColorStop(0.55,`rgba(255,70,0,${0.16 * I})`);
-    glow.addColorStop(1.00,'rgba(180,30,0,0)');
-    ctx.fillStyle = glow;
+    const glowR = Math.max(80, fireRadius * 0.95);
+    const glowBig = ctx.createRadialGradient(cx, cy, 4, cx, cy, glowR);
+    glowBig.addColorStop(0.00,`rgba(255,220,120,${0.50 * I + 0.08})`);
+    glowBig.addColorStop(0.15,`rgba(255,150,40,${0.38 * I + 0.05})`);
+    glowBig.addColorStop(0.35,`rgba(255,80,10,${0.22 * I})`);
+    glowBig.addColorStop(0.60,`rgba(180,40,0,${0.10 * I})`);
+    glowBig.addColorStop(1.00,'rgba(120,20,0,0)');
+    ctx.fillStyle = glowBig;
     ctx.beginPath(); ctx.arc(cx, cy, glowR, 0, 6.283); ctx.fill();
+
+    const coreR = Math.max(30, fireRadius * 0.30);
+    const core = ctx.createRadialGradient(cx, cy, 2, cx, cy, coreR);
+    core.addColorStop(0.00,`rgba(255,255,255,${0.85 * I})`);
+    core.addColorStop(0.20,`rgba(255,250,220,${0.65 * I})`);
+    core.addColorStop(0.50,`rgba(255,210,120,${0.35 * I})`);
+    core.addColorStop(0.80,`rgba(255,140,40,${0.15 * I})`);
+    core.addColorStop(1.00,'rgba(255,90,20,0)');
+    ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, 6.283); ctx.fill();
   }
 
-  /* llamas en distribución radial */
-  for(const l of llamas){
-    /* cada llama aparece cuando fireRadius supera su rBase * maxR */
+  for(let li=0; li<llamas.length; li++){
+    const l = llamas[li];
     const aparicion = l.rBase;
-    if(I < aparicion * 0.85) continue;
+    if(I < aparicion * 0.80) continue;
     const s = FOCAL/(FOCAL + l.z) * globalScale;
-    const dist = (l.rBase * maxR) * I * 0.95;
-    /* posición de la llama a lo largo del radio desde el centro */
+    const dist = (l.rBase * maxR) * I * 0.92;
     const bx = cx + Math.cos(l.ang) * dist;
     const by = cy + Math.sin(l.ang) * dist;
-    /* altura de la llama perpendicular al radio (apunta hacia arriba) */
+
+    const turb = fbm(bx*0.008, by*0.008, t) * l.turbAmp;
+
     const bw = l.w * s;
     const bh = h * l.h * s;
     const top = by - bh;
     const alt = bh;
 
-    ctx.globalAlpha = l.a * (0.4 + I*0.6) * frontAlpha;
+    const flicker = 0.75 + 0.25*Math.sin(t*l.sp*3.2 + l.ph*2.1);
+    ctx.globalAlpha = l.a * (0.35 + I*0.65) * frontAlpha * flicker;
     if(ctx.globalAlpha <= 0.01) continue;
 
-    const sway  = Math.sin(t*l.sp + l.ph) * bw*0.45;
-    const sway2 = Math.sin(t*l.sp*1.7 + l.ph*1.4) * bw*0.22;
+    const sway  = Math.sin(t*l.sp + l.ph)*bw*0.45 + turb*bw*0.9;
+    const sway2 = Math.sin(t*l.sp*1.7 + l.ph*1.4)*bw*0.22;
+    const desv  = Math.cos(t*l.sp*0.6 + l.ph)*bw*0.14;
 
-    const g = ctx.createLinearGradient(bx, by, bx+sway, top);
-    g.addColorStop(0.00,'rgba(255,255,255,0.98)');
-    g.addColorStop(0.10,'rgba(255,238,130,0.96)');
-    g.addColorStop(0.30,'rgba(255,168,22,0.94)');
-    g.addColorStop(0.58,'rgba(255,72,0,0.80)');
-    g.addColorStop(0.82,'rgba(196,26,0,0.46)');
-    g.addColorStop(1.00,'rgba(120,15,0,0)');
+    const hueOuter = 8 + l.hueShift*22;
+    const g = ctx.createLinearGradient(bx, by, bx+sway+desv, top);
+    g.addColorStop(0.00,`hsla(${hueOuter+25}, 100%, 85%, 0.98)`);
+    g.addColorStop(0.12,`hsla(${hueOuter+18}, 100%, 72%, 0.96)`);
+    g.addColorStop(0.32,`hsla(${hueOuter+10}, 100%, 58%, 0.92)`);
+    g.addColorStop(0.58,`hsla(${hueOuter+5},  100%, 48%, 0.80)`);
+    g.addColorStop(0.82,`hsla(${hueOuter},    100%, 40%, 0.45)`);
+    g.addColorStop(1.00,`hsla(${hueOuter-5},  100%, 30%, 0)`);
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.moveTo(bx-bw, by);
-    ctx.bezierCurveTo(bx-bw*1.35, by-alt*0.14,
-                      bx+sway-bw*0.48, top+alt*0.44,
-                      bx+sway, top);
-    ctx.bezierCurveTo(bx+sway+bw*0.48, top+alt*0.44,
-                      bx+bw*1.35, by-alt*0.14,
-                      bx+bw, by);
+    ctx.bezierCurveTo(
+      bx-bw*1.45 + turb*bw*0.4, by-alt*0.14,
+      bx+sway+desv-bw*0.52, top+alt*0.44,
+      bx+sway+desv, top);
+    ctx.bezierCurveTo(
+      bx+sway+desv+bw*0.52, top+alt*0.44,
+      bx+bw*1.45 + turb*bw*0.3, by-alt*0.14,
+      bx+bw, by);
     ctx.closePath(); ctx.fill();
 
-    /* núcleo caliente */
-    const g2 = ctx.createLinearGradient(bx, by, bx+sway2, by-alt*0.60);
+    const g2 = ctx.createLinearGradient(bx, by, bx+sway2, by-alt*0.62);
     g2.addColorStop(0.00,'rgba(255,255,255,1)');
-    g2.addColorStop(0.45,'rgba(255,248,200,0.88)');
-    g2.addColorStop(1.00,'rgba(255,190,60,0)');
+    g2.addColorStop(0.25,'rgba(255,252,235,0.95)');
+    g2.addColorStop(0.55,'rgba(255,240,160,0.75)');
+    g2.addColorStop(0.85,'rgba(255,190,80,0.35)');
+    g2.addColorStop(1.00,'rgba(255,140,40,0)');
     ctx.fillStyle = g2;
     ctx.beginPath();
     ctx.moveTo(bx-bw*0.42, by);
-    ctx.bezierCurveTo(bx-bw*0.60, by-alt*0.12,
-                      bx+sway2-bw*0.18, by-alt*0.34,
-                      bx+sway2, by-alt*0.58);
-    ctx.bezierCurveTo(bx+sway2+bw*0.18, by-alt*0.34,
-                      bx+bw*0.60, by-alt*0.12,
-                      bx+bw*0.42, by);
+    ctx.bezierCurveTo(
+      bx-bw*0.62, by-alt*0.12,
+      bx+sway2-bw*0.18, by-alt*0.34,
+      bx+sway2, by-alt*0.58);
+    ctx.bezierCurveTo(
+      bx+sway2+bw*0.18, by-alt*0.34,
+      bx+bw*0.62, by-alt*0.12,
+      bx+bw*0.42, by);
     ctx.closePath(); ctx.fill();
+
+    if(l.hueShift > 0.7 && I > 0.3){
+      const tipX = bx+sway2, tipY = by-alt*0.55;
+      const sparkR = bw*0.35;
+      const sg = ctx.createRadialGradient(tipX, tipY, 0, tipX, tipY, sparkR);
+      sg.addColorStop(0, `rgba(255,255,220,${0.9*flicker})`);
+      sg.addColorStop(0.4, `rgba(255,220,120,${0.5*flicker})`);
+      sg.addColorStop(1, 'rgba(255,180,60,0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(tipX, tipY, sparkR, 0, 6.283); ctx.fill();
+    }
     ctx.globalAlpha = 1;
   }
 
-  /* brasas radiales */
   for(const b of brasas3D){
-    if(I < b.rBase * 0.85) continue;
+    if(I < b.rBase * 0.80) continue;
     const s = FOCAL/(FOCAL + b.z) * globalScale;
-    const dist = (b.rBase * maxR) * I * 0.95;
+    const dist = (b.rBase * maxR) * I * 0.92;
     const x = cx + Math.cos(b.ang) * dist;
-    const y = cy + Math.sin(b.ang) * dist - b.y * h * 0.35;
-    const a = Math.max(0, Math.min(1, b.life)) * (0.5 + I*0.45) * frontAlpha;
+    const y = cy + Math.sin(b.ang) * dist - b.y * h * 0.45;
+    const a = Math.max(0, Math.min(1, b.life)) * (0.5 + I*0.5) * frontAlpha;
     if(a <= 0.01) continue;
     const r = Math.max(1, b.r*s);
-    const grd = ctx.createRadialGradient(x,y,0,x,y,r*2.4);
-    grd.addColorStop(0,   `hsla(${b.hue},100%,80%,${a})`);
-    grd.addColorStop(0.4, `hsla(${b.hue},100%,62%,${a*0.55})`);
-    grd.addColorStop(1,   `hsla(${b.hue},100%,52%,0)`);
+
+    ctx.globalAlpha = a * 0.35;
+    for(let k=1;k<=2;k++){
+      const ty = y + k*r*1.6;
+      const grdT = ctx.createRadialGradient(x,ty,0,x,ty,r*1.8);
+      grdT.addColorStop(0, `hsla(${b.hue},100%,${b.bright}%,${a*0.4})`);
+      grdT.addColorStop(1, `hsla(${b.hue},100%,${b.bright}%,0)`);
+      ctx.fillStyle = grdT;
+      ctx.beginPath(); ctx.arc(x,ty,r*1.8,0,6.283); ctx.fill();
+    }
+
+    ctx.globalAlpha = a;
+    const grd = ctx.createRadialGradient(x,y,0,x,y,r*2.6);
+    grd.addColorStop(0,   `hsla(${b.hue},100%,${b.bright+10}%,${a})`);
+    grd.addColorStop(0.35,`hsla(${b.hue},100%,${b.bright}%,${a*0.65})`);
+    grd.addColorStop(0.7, `hsla(${b.hue},100%,${b.bright-10}%,${a*0.25})`);
+    grd.addColorStop(1,   `hsla(${b.hue},100%,${b.bright-20}%,0)`);
     ctx.fillStyle = grd;
-    ctx.beginPath(); ctx.arc(x,y,r*2.4,0,6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(x,y,r*2.6,0,6.283); ctx.fill();
   }
 
-  /* humo expansivo */
-  if(!esFrente && I > 0.3){
-    for(let i=0;i<2;i++){
-      const sx = cx + Math.cos(t*0.3 + i*2.1) * fireRadius * 0.4;
-      const sy = cy - ((t*30 + i*200) % (h*0.5)) * 0.6;
-      const rad = 50 + i*20 + I*60;
+  if(!esFrente && I > 0.25 && !isMobile){
+    for(let i=0;i<3;i++){
+      const sx = cx + Math.cos(t*0.25 + i*2.1) * fireRadius * 0.45;
+      const sy = cy - ((t*28 + i*180) % (h*0.55)) * 0.65;
+      const rad = 60 + i*22 + I*70;
       const gs = ctx.createRadialGradient(sx,sy,0,sx,sy,rad);
-      gs.addColorStop(0, `rgba(58,50,46,${(0.10 + i*0.02) * I})`);
+      gs.addColorStop(0, `rgba(70,62,58,${(0.09 + i*0.02) * I})`);
+      gs.addColorStop(0.5, `rgba(50,44,40,${(0.05 + i*0.01) * I})`);
       gs.addColorStop(1, 'rgba(40,34,30,0)');
       ctx.fillStyle = gs;
       ctx.beginPath(); ctx.arc(sx,sy,rad,0,6.283); ctx.fill();
     }
   }
+
+  if(!esFrente && I > 0.4 && !isMobile){
+    ctx.globalAlpha = 0.08 * I;
+    ctx.strokeStyle = '#ffdd99';
+    ctx.lineWidth = 2;
+    for(let i=0;i<3;i++){
+      const baseX = cx + (i-1) * w * 0.15;
+      ctx.beginPath();
+      for(let yy = cy - h*0.1; yy > cy - h*0.5; yy -= 12){
+        const wave = Math.sin(yy*0.03 + t*2 + i) * 12;
+        if(yy === cy - h*0.1) ctx.moveTo(baseX + wave, yy);
+        else ctx.lineTo(baseX + wave, yy);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
   ctx.globalCompositeOperation = 'source-over';
 }
 
 /* ================================================================
-   FUEGOS ARTIFICIALES con formas + altura aleatoria en toda la pantalla
+   FUEGOS ARTIFICIALES
    ================================================================ */
 let rockets=[], bursts=[], flash=[];
 const COLORES = ['#ffd15c','#ffe9a8','#ffffff','#cfd6e0','#ffb03a','#f7f7f7',
@@ -1849,11 +2030,9 @@ function formasActivas(){
   }
 }
 
-/* lanzar cohete con altura de explosión aleatoria en TODA la pantalla */
 function lanzarCohete(origenX, origenY, alturaObjetivoFrac){
   const formas = formasActivas();
   const forma = formas[Math.floor(Math.random()*formas.length)];
-  /* altura objetivo: entre 0.10 y 0.88 de la pantalla (permite explotar arriba, centro, abajo) */
   const alturaObj = alturaObjetivoFrac !== undefined
     ? alturaObjetivoFrac
     : (0.10 + Math.random()*0.78);
@@ -1862,7 +2041,6 @@ function lanzarCohete(origenX, origenY, alturaObjetivoFrac){
   const x0 = origenX !== undefined ? origenX : innerWidth*(0.08+Math.random()*0.84);
   const y0 = origenY !== undefined ? origenY : innerHeight+8;
 
-  /* velocidad inicial calculada para alcanzar objetivoY con gravedad 0.5 */
   const distancia = y0 - objetivoY;
   const vy0 = -Math.sqrt(Math.max(1, 2 * 0.5 * distancia));
 
@@ -1893,7 +2071,7 @@ function generarParticulasForma(r, forma){
   };
 
   if(forma === 'corazon' || forma === 'doble_corazon'){
-    const N = forma === 'doble_corazon' ? 100 : 70;
+    const N = forma === 'doble_corazon' ? (isMobile ? 60 : 100) : (isMobile ? 45 : 70);
     for(let i=0;i<N;i++){
       const t = (i/N)*Math.PI*2;
       const hx = 16*Math.pow(Math.sin(t),3);
@@ -1905,7 +2083,7 @@ function generarParticulasForma(r, forma){
       });
     }
     if(forma === 'doble_corazon'){
-      const N2 = 50;
+      const N2 = isMobile ? 35 : 50;
       for(let i=0;i<N2;i++){
         const t = (i/N2)*Math.PI*2;
         const hx = 16*Math.pow(Math.sin(t),3);
@@ -1919,19 +2097,20 @@ function generarParticulasForma(r, forma){
   }
 
   if(forma === 'estrella'){
-    const puntas = 5, N = 95;
+    const puntas = 5, N = isMobile ? 60 : 95;
     for(let i=0;i<N;i++){
       const a = (i/N)*Math.PI*2;
       const pico = Math.cos(a * puntas);
       const sp = 3.0 + pico * 3.5;
       add(a, sp, 1, 0.008+Math.random()*0.012, col);
     }
-    for(let i=0;i<20;i++) add(Math.random()*Math.PI*2, Math.random()*2, 1, 0.02, '#ffffff');
+    const extra = isMobile ? 10 : 20;
+    for(let i=0;i<extra;i++) add(Math.random()*Math.PI*2, Math.random()*2, 1, 0.02, '#ffffff');
     return;
   }
 
   if(forma === 'circulo'){
-    const N = 80;
+    const N = isMobile ? 55 : 80;
     for(let i=0;i<N;i++){
       const a = (i/N)*Math.PI*2;
       const c = (i % 3 === 0) ? col : (i % 3 === 1 ? col2 : COLORES[i % COLORES.length]);
@@ -1941,7 +2120,7 @@ function generarParticulasForma(r, forma){
   }
 
   if(forma === 'espiral'){
-    const N = 80;
+    const N = isMobile ? 55 : 80;
     for(let i=0;i<N;i++){
       const k = i/N;
       const a = k * Math.PI * 6;
@@ -1952,19 +2131,21 @@ function generarParticulasForma(r, forma){
   }
 
   if(forma === 'flor'){
-    const petalos = 8, N = 80;
+    const petalos = 8, N = isMobile ? 55 : 80;
     for(let i=0;i<N;i++){
       const a = (i/N)*Math.PI*2;
       const rr = 4 + Math.cos(a*petalos)*2.2;
       add(a, rr, 1, 0.010+Math.random()*0.010, col);
     }
-    for(let i=0;i<18;i++) add(Math.random()*Math.PI*2, Math.random()*1.8, 1, 0.02, '#ffe9a8');
+    const extra = isMobile ? 10 : 18;
+    for(let i=0;i<extra;i++) add(Math.random()*Math.PI*2, Math.random()*1.8, 1, 0.02, '#ffe9a8');
     return;
   }
 
   if(forma === 'saturno'){
-    for(let i=0;i<20;i++) add(Math.random()*Math.PI*2, Math.random()*1.5, 1, 0.02, '#ffffff');
-    const N = 80;
+    const extra = isMobile ? 12 : 20;
+    for(let i=0;i<extra;i++) add(Math.random()*Math.PI*2, Math.random()*1.5, 1, 0.02, '#ffffff');
+    const N = isMobile ? 55 : 80;
     for(let i=0;i<N;i++){
       const a = (i/N)*Math.PI*2;
       add(a, 5.2 + Math.random()*0.5, 1, 0.009+Math.random()*0.011, col);
@@ -1975,15 +2156,16 @@ function generarParticulasForma(r, forma){
   if(forma === 'palmera'){
     for(let i=0;i<12;i++) add(-Math.PI/2, 2+i*0.4, 1, 0.015, '#ffe9a8');
     const ramas = 12;
+    const kk = isMobile ? 5 : 8;
     for(let i=0;i<ramas;i++){
       const a = (i/ramas)*Math.PI*2;
-      for(let k=0;k<8;k++) add(a, 1 + k*0.7, 1, 0.008+Math.random()*0.008, col);
+      for(let k=0;k<kk;k++) add(a, 1 + k*0.7, 1, 0.008+Math.random()*0.008, col);
     }
     return;
   }
 
   if(forma === 'anillo'){
-    const N = 90;
+    const N = isMobile ? 60 : 90;
     for(let i=0;i<N;i++){
       const a = (i/N)*Math.PI*2;
       add(a, 5.5 + Math.random()*0.8, 1, 0.009+Math.random()*0.016, col);
@@ -1992,7 +2174,7 @@ function generarParticulasForma(r, forma){
   }
 
   if(forma === 'crisantemo'){
-    const N = 80;
+    const N = isMobile ? 55 : 80;
     for(let i=0;i<N;i++){
       const a = (i/N)*Math.PI*2 + Math.random()*0.16;
       const sp = 1.6 + Math.random()*7.5;
@@ -2001,7 +2183,7 @@ function generarParticulasForma(r, forma){
     return;
   }
 
-  const N = 80;
+  const N = isMobile ? 55 : 80;
   for(let i=0;i<N;i++){
     const a = (i/N)*Math.PI*2 + Math.random()*0.16;
     const sp = 1.6 + Math.random()*7.5;
@@ -2022,7 +2204,6 @@ function tickFuegos(){
     r.trail.push({x:r.x,y:r.y});
     if(r.trail.length>16) r.trail.shift();
     r.x += r.vx; r.y += r.vy; r.vy += 0.5;
-    /* explota cuando llega a su altura objetivo (vy >= 0 o y <= objetivoY) */
     if((r.vy>=0 || r.y <= r.objetivoY) && !r.exploded){
       explotar(r); rockets.splice(i,1); continue;
     }
@@ -2080,7 +2261,8 @@ function pintarFuegos(ctx){
 let confeti=[];
 function sembrarConfeti(){
   confeti=[];
-  for(let i=0;i<60;i++){
+  const N = isMobile ? 30 : 60;
+  for(let i=0;i<N;i++){
     confeti.push({ x:Math.random()*innerWidth, y:-Math.random()*innerHeight,
       vx:(Math.random()-0.5)*1.5, vy:1.6+Math.random()*3,
       rot:Math.random()*360, vr:(Math.random()-0.5)*5,
@@ -2114,7 +2296,8 @@ const cParts=$('#layerParticles'),
       cFuegosBurn=$('#layerFireworksBurn');
 
 function ajustarLienzos(){
-  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const dprMax = isMobile ? 1.5 : 2;
+  const dpr = Math.min(window.devicePixelRatio||1, dprMax);
   [cStars,cParts,cFireBack,cFireFront,cFuegos,cConf,cFuegosBurn].forEach(c=>{
     if(!c) return;
     c.width = Math.max(1, Math.floor(innerWidth*dpr));
@@ -2149,7 +2332,8 @@ function loop(t){
   if(state==='final'){
     tickConfeti(); pintarConfeti(cConf.getContext('2d'));
     tickFuegos();  pintarFuegos(cFuegos.getContext('2d'));
-    if(Math.random()<0.20) lanzarCohete();
+    const pLanzar = isMobile ? 0.10 : 0.20;
+    if(Math.random() < pLanzar) lanzarCohete();
   }
 }
 rafId = requestAnimationFrame(loop);
@@ -2352,7 +2536,7 @@ function iniciarCuentaRegresiva(){
 }
 
 /* ================================================================
-   QUEMA: llama nace en el centro del monigote y se expande hasta llenar la pantalla
+   QUEMA: monigote CENTRADO, quemándose de a poco, fuegos del cuerpo
    ================================================================ */
 function gestionarAmbiente(){
   if(cancionSonando && !cancionRota && !muted) stopAmbient();
@@ -2369,8 +2553,9 @@ function iniciarQuema(){
   const wrap = $('#burnWrap');
   if(wrap){
     wrap.style.transition = 'none';
-    wrap.style.transform = `translate(${lastFallX.toFixed(1)}px, ${lastFallY.toFixed(1)}px) rotate(${lastFallR.toFixed(1)}deg)`;
-    wrap.style.marginTop = '18vh';
+    wrap.style.transform = `translate(-50%, -50%) rotate(${lastFallR.toFixed(1)}deg)`;
+    wrap.style.top = '50%';
+    wrap.style.left = '50%';
   }
   const burn = $('#svgPuppetBurn');
   if(burn) burn.classList.remove('quemando');
@@ -2379,27 +2564,16 @@ function iniciarQuema(){
   tickFuego3D();
   rockets=[]; bursts=[]; flash=[];
 
-  /* el centro del fuego = centro del monigote */
-  if(wrap){
-    const r = wrap.getBoundingClientRect();
-    if(r.width > 10){
-      fireCenterX = (r.left + r.width/2) / innerWidth;
-      fireCenterY = (r.top + r.height/2) / innerHeight;
-    } else {
-      fireCenterX = 0.5; fireCenterY = 0.55;
-    }
-  } else {
-    fireCenterX = 0.5; fireCenterY = 0.55;
-  }
+  fireCenterX = 0.5;
+  fireCenterY = 0.5;
 
   reproducirCancion();
 
   setTimeout(()=>{
     if(wrap && !reduce) wrap.classList.add('quemando');
     if(burn && !reduce) burn.classList.add('quemando');
-  }, 400);
+  }, 500);
 
-  /* Fuegos pirotécnicos que salen del cuerpo del monigote */
   const dispararDesdeMonigote = ()=>{
     if(state !== 'burn') return;
     let cx = innerWidth * fireCenterX;
@@ -2411,19 +2585,18 @@ function iniciarQuema(){
         cy = r.top + r.height*0.45;
       }
     }
-    /* altura de explosión aleatoria en TODA la pantalla */
     lanzarCohete(cx + (Math.random()-0.5)*40, cy, 0.08 + Math.random()*0.82);
   };
 
   for(let i=0;i<8;i++) setTimeout(dispararDesdeMonigote, i*100);
-  const intervaloFuegos = setInterval(dispararDesdeMonigote, 130);
+  const intervaloFuegos = setInterval(dispararDesdeMonigote, isMobile ? 180 : 130);
 
   gestionarAmbiente();
 
   setTimeout(()=>{
     clearInterval(intervaloFuegos);
     if(state==='burn') iniciarMensajeFinal();
-  }, 3400);
+  }, 3600);
 }
 
 function aplicarAnimacionFinal(){
@@ -2440,7 +2613,8 @@ function iniciarMensajeFinal(){
   showScreen('final');
   sembrarConfeti();
   rockets=[]; bursts=[]; flash=[];
-  for(let i=0;i<8;i++) setTimeout(()=>lanzarCohete(), i*220);
+  const nInicial = isMobile ? 5 : 8;
+  for(let i=0;i<nInicial;i++) setTimeout(()=>lanzarCohete(), i*220);
 
   $('#anioFinal').textContent = ANIO;
   $('#finalName').textContent = DESTINATARIO || 'Invitado';
@@ -2454,10 +2628,51 @@ function iniciarMensajeFinal(){
   gestionarAmbiente();
 }
 
+/* Construir texto de WhatsApp sustituyendo placeholders.
+   Se construye la cadena completa en UTF-8 y se codifica UNA sola vez
+   en enviarWhatsApp(). */
+function construirTextoWhatsApp(enlace){
+  const dest = DESTINATARIO || 'Invitado';
+  const aut = AUTOR || '';
+  let txt = MENSAJE_WA || CONFIG.mensajeWhatsApp || '';
+  txt = txt.replace(/\{destinatario\}/g, dest)
+           .replace(/\{autor\}/g, aut)
+           .replace(/\{enlace\}/g, enlace || location.href);
+  return txt;
+}
+
+/* ================================================================
+   Envío por WhatsApp — SOLUCIÓN AL PROBLEMA DE LOS "?" CON EMOJIS
+
+   Se usa navigator.share (Web Share API) cuando está disponible, que
+   maneja UTF-8 nativamente y evita cualquier recodificación.
+   Como fallback se usa api.whatsapp.com/send/?text= (NO wa.me) que
+   maneja correctamente los emojis fuera del BMP (4 bytes UTF-8 como
+   🎉✨🥂🎆💌👉🌟🎊🥳💛), a diferencia de wa.me que puede convertirlos
+   en "?" en algunos clientes/navegadores.
+
+   Este es el mismo patrón que usa "Gira Navidad 03 - Dedicatoria.html".
+   ================================================================ */
+function enviarWhatsApp(texto){
+  /* 1. Web Share API (móvil nativo) — maneja UTF-8 perfectamente */
+  if(navigator.share){
+    navigator.share({ text: texto })
+      .catch(function(err){
+        /* Si el usuario cancela, no hacer nada.
+           Si falla por otra razón, usar el fallback. */
+        if(err && err.name === 'AbortError') return;
+        window.open('https://api.whatsapp.com/send/?text=' + encodeURIComponent(texto), '_blank');
+      });
+    return;
+  }
+  /* 2. Fallback: api.whatsapp.com/send (NO wa.me) */
+  window.open('https://api.whatsapp.com/send/?text=' + encodeURIComponent(texto), '_blank');
+}
+
 function compartirWhatsApp(){
   unlockAudio();
-  const txt = `*¡Feliz Año ${ANIO}! ${MENSAJE_WA}*\n\nDestinado a: ${DESTINATARIO || 'Invitado'}\nCon mucho afecto, ${AUTOR}\n\n${location.href}`;
-  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+  const txt = construirTextoWhatsApp(location.href);
+  enviarWhatsApp(txt);
 }
 
 function repetir(){
@@ -2467,7 +2682,7 @@ function repetir(){
   confeti=[]; rockets=[]; bursts=[]; flash=[]; parts=[];
   crearEscenaFuego();
   const burn = $('#svgPuppetBurn'); if(burn) burn.classList.remove('quemando');
-  const wrap = $('#burnWrap'); if(wrap){ wrap.style.transform='none'; wrap.style.marginTop=''; wrap.classList.remove('quemando'); }
+  const wrap = $('#burnWrap'); if(wrap){ wrap.style.transform=''; wrap.style.top=''; wrap.style.left=''; wrap.classList.remove('quemando'); }
   clonarMonigoteQuemado();
   $('#countdownOverlay').classList.remove('active');
   $('#screen-main').classList.remove('counting');
@@ -2523,15 +2738,30 @@ function abrirAdmin(){
   $('#adminDest').value = DESTINATARIO || '';
   $('#adminAutor').value = AUTOR || '';
   $('#adminMsg').value = MENSAJE_MOTIVADOR || '';
+  $('#adminWhatsMsg').value = MENSAJE_WA || '';
   $('#adminAnim').value = ANIM_MODE || 'breathing';
   $('#adminSpeed').value = ANIM_SPEED || 'normal';
   $('#adminFxShape').value = FX_SHAPE || 'normales';
   $('#adminFxSound').value = FX_SOUND || 'normal';
   const songSel = $('#adminSong');
+  const canciones = [
+    './abriendo_puertas.ogg',
+    './anio_viejo_01.ogg',
+    './anio_viejo_02.ogg',
+    './que_se_queme.ogg',
+    './tres_deseos.ogg'
+  ];
   songSel.innerHTML = '';
-  const opt = document.createElement('option');
-  opt.value = RUTA_AUDIO; opt.textContent = RUTA_AUDIO;
-  songSel.appendChild(opt);
+  canciones.forEach(c=>{
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    songSel.appendChild(opt);
+  });
+  if(!canciones.includes(RUTA_AUDIO)){
+    const opt = document.createElement('option');
+    opt.value = RUTA_AUDIO; opt.textContent = RUTA_AUDIO;
+    songSel.appendChild(opt);
+  }
   songSel.value = RUTA_AUDIO;
   actualizarNotaAdmin();
   adminPanel.classList.add('active');
@@ -2544,9 +2774,10 @@ function actualizarNotaAdmin(){
     nota.innerHTML = '⚠️ Estás abriendo el archivo en local (file://). El enlace generado solo funcionará en <strong>esta</strong> computadora. Para compartirlo, sube los archivos a GitHub Pages y vuelve a generarlo allí.';
   } else {
     nota.classList.remove('warn');
-    nota.innerHTML = 'El enlace contiene los datos codificados en base64 en el hash.<br>Acceso: triple clic en el título, Ctrl+Shift+A, o añadir <strong>?admin=1</strong> a la URL.';
+    nota.innerHTML = 'Acceso admin: triple clic en el título, Ctrl+Shift+A, ?admin=1 o en móvil: triple tap en el título / 5 toques en esquina superior izquierda.';
   }
 }
+
 let clickCount = 0, clickTimer = null;
 $('#tituloIntro').addEventListener('click', ()=>{
   clickCount++;
@@ -2554,12 +2785,35 @@ $('#tituloIntro').addEventListener('click', ()=>{
   if(clickCount >= 3){ clickCount = 0; abrirAdmin(); }
   else { clickTimer = setTimeout(()=>{ clickCount = 0; }, 600); }
 });
+
+let tapCount = 0, tapTimer = null;
+$('#tituloIntro').addEventListener('touchstart', ()=>{
+  tapCount++;
+  clearTimeout(tapTimer);
+  if(tapCount >= 3){ tapCount = 0; abrirAdmin(); }
+  else { tapTimer = setTimeout(()=>{ tapCount = 0; }, 700); }
+}, {passive:true});
+
+let hotspotTaps = 0, hotspotTimer = null;
+$('#adminHotspot').addEventListener('pointerdown', (e)=>{
+  e.preventDefault();
+  hotspotTaps++;
+  clearTimeout(hotspotTimer);
+  if(hotspotTaps >= 5){
+    hotspotTaps = 0;
+    abrirAdmin();
+  } else {
+    hotspotTimer = setTimeout(()=>{ hotspotTaps = 0; }, 2500);
+  }
+});
+
 document.addEventListener('keydown', (e)=>{
   if((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')){
     e.preventDefault(); abrirAdmin();
   }
   if(e.key === 'Escape') cerrarAdmin();
 });
+
 if(new URLSearchParams(location.search).get('admin') === '1'){
   setTimeout(abrirAdmin, 400);
 }
@@ -2568,6 +2822,7 @@ function generarEnlace(){
   const dest = $('#adminDest').value.trim();
   const aut = $('#adminAutor').value.trim();
   const msg = $('#adminMsg').value.trim();
+  const whats = $('#adminWhatsMsg').value.trim();
   const anim = $('#adminAnim').value;
   const speed = $('#adminSpeed').value;
   const fxs = $('#adminFxShape').value;
@@ -2581,6 +2836,7 @@ function generarEnlace(){
   if(dest) parts.push('d=' + b64Encode(dest));
   if(aut)  parts.push('a=' + b64Encode(aut));
   if(msg)  parts.push('m=' + b64Encode(msg));
+  if(whats && whats !== CONFIG.mensajeWhatsApp) parts.push('w=' + b64Encode(whats));
   if(anim && anim !== 'breathing') parts.push('an=' + encodeURIComponent(anim));
   if(speed && speed !== 'normal') parts.push('sp=' + encodeURIComponent(speed));
   if(fxs && fxs !== 'normales') parts.push('fxs=' + encodeURIComponent(fxs));
@@ -2611,15 +2867,20 @@ $('#btnWhatsAdmin').addEventListener('click', ()=>{
   const out = $('#adminLinkOut');
   let url = out.textContent.trim();
   if(!url || !out.classList.contains('visible')) url = generarEnlace();
-  const dest = $('#adminDest').value.trim();
-  const aut = $('#adminAutor').value.trim();
-  const msg = `¡Feliz Año ${ANIO}! ${dest ? 'Para ' + dest + '. ' : ''}Te comparto esta felicitación${aut ? ' de ' + aut : ''}: ${url}`;
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  const whats = $('#adminWhatsMsg').value.trim() || CONFIG.mensajeWhatsApp;
+  const dest = $('#adminDest').value.trim() || 'Invitado';
+  const aut = $('#adminAutor').value.trim() || '';
+  let msg = whats.replace(/\{destinatario\}/g, dest)
+                 .replace(/\{autor\}/g, aut)
+                 .replace(/\{enlace\}/g, url);
+  /* Se usa enviarWhatsApp() para manejar emojis correctamente */
+  enviarWhatsApp(msg);
 });
 $('#btnApply').addEventListener('click', ()=>{
   DESTINATARIO = $('#adminDest').value.trim() || null;
   AUTOR = $('#adminAutor').value.trim() || 'Alguien que te aprecia';
   MENSAJE_MOTIVADOR = $('#adminMsg').value.trim() || CONFIG.mensajeMotivador;
+  MENSAJE_WA = $('#adminWhatsMsg').value.trim() || CONFIG.mensajeWhatsApp;
   ANIM_MODE = $('#adminAnim').value;
   ANIM_SPEED = $('#adminSpeed').value;
   FX_SHAPE = $('#adminFxShape').value;
@@ -2663,22 +2924,18 @@ async function escanearCanciones(){
   if(RUTA_AUDIO && !candidatas.includes(RUTA_AUDIO)) candidatas.push(RUTA_AUDIO);
 
   const encontradas = [];
-  /* Método 1: fetch HEAD (funciona en servidor / GitHub Pages) */
-  let fetchDisponible = false;
   for(const c of candidatas){
     try{
       const res = await fetch(c, {method:'HEAD'});
-      if(res.ok){ encontradas.push(c); fetchDisponible = true; }
+      if(res.ok){ encontradas.push(c); }
     }catch(e){ /* seguimos */ }
   }
-  /* Método 2: si fetch no encontró nada (ej: file://), probar con Audio */
   if(encontradas.length === 0){
     for(const c of candidatas){
       const ok = await probarArchivoAudio(c);
       if(ok) encontradas.push(c);
     }
   }
-  /* siempre incluir la actual */
   if(RUTA_AUDIO && !encontradas.includes(RUTA_AUDIO)) encontradas.unshift(RUTA_AUDIO);
 
   sel.innerHTML = '';
