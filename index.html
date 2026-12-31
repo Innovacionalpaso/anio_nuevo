@@ -103,7 +103,7 @@
       height: 44px;
       border-radius: 50%;
       border: 1px solid rgba(243, 193, 75, 0.45);
-      background: rgba(8, 14, 32, 0.78);
+      background: rgba(8, 14, 32, 0.82);
       color: var(--gold-300);
       display: inline-flex;
       align-items: center;
@@ -116,7 +116,7 @@
     .icon-btn:hover {
       transform: scale(1.06);
       border-color: var(--gold-300);
-      background: rgba(15, 26, 56, 0.92);
+      background: rgba(15, 26, 56, 0.94);
     }
 
     .icon-btn:active {
@@ -155,7 +155,6 @@
       width: 100%;
       height: 100%;
       display: block;
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
     }
 
     .vine-leaf-sway {
@@ -360,10 +359,10 @@
 
     .stage-hud {
       position: absolute;
-      top: max(56px, calc(env(safe-area-inset-top) + 18px));
+      top: max(74px, calc(env(safe-area-inset-top) + 66px));
       left: 50%;
       transform: translateX(-50%);
-      width: min(90vw, 440px);
+      width: min(88vw, 440px);
       z-index: 20;
       text-align: center;
       pointer-events: none;
@@ -377,12 +376,12 @@
 
     .stage-instruction {
       display: inline-block;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(7, 13, 30, 0.82);
-      border: 1px solid rgba(243, 193, 75, 0.45);
+      background: rgba(7, 13, 30, 0.84);
+      border: 1px solid rgba(243, 193, 75, 0.48);
       color: var(--gold-100);
-      font-size: clamp(0.84rem, 2.6vw, 1.02rem);
+      font-size: clamp(0.82rem, 2.5vw, 1rem);
       font-weight: 600;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
       margin-bottom: 8px;
@@ -396,7 +395,7 @@
     }
 
     .stage-counter {
-      font-size: clamp(0.95rem, 2.8vw, 1.15rem);
+      font-size: clamp(0.92rem, 2.7vw, 1.12rem);
       font-weight: 700;
       color: var(--gold-300);
       letter-spacing: 0.04em;
@@ -404,7 +403,7 @@
     }
 
     .progress-track {
-      width: min(68vw, 240px);
+      width: min(64vw, 240px);
       height: 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
@@ -420,7 +419,6 @@
       transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Escenario del monigote estrictamente centrado */
     .stage-center {
       position: relative;
       width: 100%;
@@ -433,13 +431,28 @@
     #monigote-wrapper {
       position: relative;
       z-index: 12;
-      width: min(68vw, 330px);
-      max-height: 56dvh;
+      width: min(66vw, 320px);
+      max-height: 52dvh;
+      margin-top: clamp(32px, 5vh, 52px);
       aspect-ratio: 360 / 450;
       display: flex;
       align-items: center;
       justify-content: center;
       touch-action: manipulation;
+    }
+
+    @media (max-height: 620px) {
+      .stage-hud {
+        top: max(64px, calc(env(safe-area-inset-top) + 56px));
+      }
+      .stage-instruction {
+        padding: 6px 14px;
+        margin-bottom: 5px;
+      }
+      #monigote-wrapper {
+        max-height: 46dvh;
+        margin-top: 64px;
+      }
     }
 
     .ground-platform {
@@ -483,7 +496,6 @@
       cursor: pointer;
     }
 
-    /* Capas de daño SVG */
     .dmg-layer {
       opacity: 0;
       transition: opacity 0.25s ease;
@@ -493,7 +505,6 @@
       opacity: 1;
     }
 
-    /* Carbonización durante la quema */
     #monigote-svg.burning-stage-1 {
       filter: drop-shadow(0 0 20px rgba(255, 110, 20, 0.75)) brightness(0.82) contrast(1.15) sepia(0.45);
     }
@@ -508,7 +519,6 @@
       transition: opacity 0.9s ease;
     }
 
-    /* Bate SVG para impacto preciso */
     #bat-layer {
       position: fixed;
       inset: 0;
@@ -618,7 +628,6 @@
       width: min(94vw, 720px);
       padding: clamp(26px, 4.5vw, 44px) clamp(20px, 4.5vw, 40px);
       border-radius: 24px;
-      /* Fondo sólido translúcido sin backdrop-filter para 60fps fluidos en móviles */
       background: linear-gradient(160deg, rgba(8, 14, 34, 0.78) 0%, rgba(4, 7, 18, 0.84) 100%);
       border: 1.5px solid rgba(243, 193, 75, 0.62);
       box-shadow:
@@ -628,7 +637,6 @@
       will-change: transform;
     }
 
-    /* Marco interior fino dorado de tarjeta ceremonial */
     .final-content::before {
       content: "";
       position: absolute;
@@ -638,7 +646,6 @@
       pointer-events: none;
     }
 
-    /* Ornamentos dorados de esquina en la tarjeta final */
     .card-ornament {
       position: absolute;
       width: 34px;
@@ -810,7 +817,7 @@
       transform: scale(0.96);
     }
 
-    /* 12 Modos de animación para el mensaje final (solo GPU transform/opacity) */
+    /* 12 Modos de animación para el mensaje final */
     .anim-respiracion { animation: animRespiracion calc(3.6s * var(--anim-speed)) ease-in-out infinite; }
     .anim-latido { animation: animLatido calc(1.5s * var(--anim-speed)) ease-in-out infinite; }
     .anim-balanceo { animation: animBalanceo calc(3.4s * var(--anim-speed)) ease-in-out infinite; }
@@ -877,7 +884,7 @@
     }
 
     /* ==========================================================================
-       8. PANEL DE ADMINISTRACIÓN (SOLO MODO CREADOR)
+       8. PANEL DE ADMINISTRACIÓN
        ========================================================================== */
     #admin-modal {
       position: fixed;
@@ -973,12 +980,14 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 0;
+      padding: 6px 0;
+      cursor: pointer;
     }
 
     .checkbox-row input[type="checkbox"] {
       width: 18px;
       height: 18px;
+      flex-shrink: 0;
       accent-color: var(--gold-500);
     }
 
@@ -1076,13 +1085,12 @@
     <div id="fire-ambient-glow"></div>
     <canvas id="fx-canvas" class="canvas-layer"></canvas>
 
-    <!-- CONTROLES SUPERIORES -->
+    <!-- CONTROLES SUPERIORES (SONIDO Y CONFIGURACIÓN SEGÚN PARÁMETRO cfg) -->
     <div id="top-controls">
       <button id="btn-sound-toggle" class="icon-btn" type="button" aria-label="Activar o silenciar sonido" title="Sonido">
         <svg id="icon-sound-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
         <svg id="icon-sound-off" viewBox="0 0 24 24" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
       </button>
-      <!-- El botón de configuración se inyecta dinámicamente SOLO en modo creador -->
     </div>
 
     <!-- MARCO PERIMETRAL DE ENREDADERAS ONDULADAS (EXCLUSIVO DEL MONIGOTE Y CONTEO) -->
@@ -1140,7 +1148,6 @@
 
           <svg id="monigote-svg" viewBox="0 0 360 450" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <!-- Gradientes de madera para la silla -->
               <linearGradient id="woodLight" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#8b5528" />
                 <stop offset="50%" stop-color="#a86a36" />
@@ -1150,7 +1157,6 @@
                 <stop offset="0%" stop-color="#683b18" />
                 <stop offset="100%" stop-color="#43230c" />
               </linearGradient>
-              <!-- Gradientes de traje formal oscuro -->
               <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#2b3347" />
                 <stop offset="55%" stop-color="#1b2130" />
@@ -1161,26 +1167,23 @@
                 <stop offset="50%" stop-color="#283046" />
                 <stop offset="100%" stop-color="#121622" />
               </linearGradient>
-              <!-- Piel envejecida -->
               <radialGradient id="skinGrad" cx="45%" cy="40%" r="60%">
                 <stop offset="0%" stop-color="#f5ccb0" />
                 <stop offset="65%" stop-color="#dfa582" />
                 <stop offset="100%" stop-color="#be7e5b" />
               </radialGradient>
-              <!-- Cabello y barba blancos -->
               <linearGradient id="hairWhite" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#ffffff" />
                 <stop offset="60%" stop-color="#e9edf5" />
                 <stop offset="100%" stop-color="#c6cfde" />
               </linearGradient>
-              <!-- Relleno aserrín/paja visible en roturas -->
               <linearGradient id="strawGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#f3d678" />
                 <stop offset="100%" stop-color="#c59333" />
               </linearGradient>
             </defs>
 
-            <!-- SILLA DE MADERA (PARTE TRASERA: RESPALDO Y PATAS TRASERAS) -->
+            <!-- SILLA DE MADERA (PARTE TRASERA) -->
             <g id="chair-back">
               <rect x="96" y="295" width="14" height="122" rx="3" fill="url(#woodDark)" />
               <rect x="250" y="295" width="14" height="122" rx="3" fill="url(#woodDark)" />
@@ -1200,7 +1203,6 @@
 
             <!-- MONIGOTE TRADICIONAL ECUATORIANO SENTADO -->
             <g id="monigote-body">
-              <!-- PIERNAS SENTADAS -->
               <g id="part-legs" class="hit-zone" data-part="legs" style="transform-origin: 180px 292px;">
                 <path d="M126 272 Q145 270 176 286 L166 322 Q128 318 118 294 Z" fill="url(#pantsGrad)" stroke="#0c101a" stroke-width="2" />
                 <path d="M234 272 Q215 270 184 286 L194 322 Q232 318 242 294 Z" fill="url(#pantsGrad)" stroke="#0c101a" stroke-width="2" />
@@ -1230,7 +1232,6 @@
                 </g>
               </g>
 
-              <!-- TORSO CON CHAQUETA, CAMISA Y CORBATA -->
               <g id="part-torso" class="hit-zone" data-part="torso" style="transform-origin: 180px 286px;">
                 <path d="M118 158 Q180 144 242 158 L246 286 Q180 296 114 286 Z" fill="url(#suitGrad)" stroke="#0d111b" stroke-width="2.2" />
                 <polygon points="154,154 206,154 180,236" fill="#f2f4fa" stroke="#ccd3e2" stroke-width="1.2" />
@@ -1274,7 +1275,6 @@
                 </g>
               </g>
 
-              <!-- BRAZO IZQUIERDO -->
               <g id="part-arm-left" class="hit-zone" data-part="left-arm" style="transform-origin: 120px 168px;">
                 <path d="M122 158 Q94 176 86 226 Q83 252 106 266 L124 252 Q110 238 112 214 L128 184 Z" fill="url(#suitGrad)" stroke="#0d111b" stroke-width="2" />
                 <polygon points="104,264 123,250 129,258 110,272" fill="#eceff7" stroke="#b9c2d6" stroke-width="1.2" />
@@ -1291,7 +1291,6 @@
                 </g>
               </g>
 
-              <!-- BRAZO DERECHO -->
               <g id="part-arm-right" class="hit-zone" data-part="right-arm" style="transform-origin: 240px 168px;">
                 <path d="M238 158 Q266 176 274 226 Q277 252 254 266 L236 252 Q250 238 248 214 L232 184 Z" fill="url(#suitGrad)" stroke="#0d111b" stroke-width="2" />
                 <polygon points="256,264 237,250 231,258 250,272" fill="#eceff7" stroke="#b9c2d6" stroke-width="1.2" />
@@ -1308,7 +1307,6 @@
                 </g>
               </g>
 
-              <!-- CABEZA DETALLADA DEL ANCIANO -->
               <g id="part-head" class="hit-zone" data-part="head" style="transform-origin: 180px 152px;">
                 <rect x="166" y="132" width="28" height="26" rx="8" fill="#d39673" stroke="#7c4d33" stroke-width="1.4" />
                 <path d="M126 102 Q114 70 134 48 Q154 24 180 26 Q206 24 226 48 Q246 70 234 102 Q242 118 228 130 L132 130 Q118 118 126 102 Z" fill="url(#hairWhite)" stroke="#9da8bd" stroke-width="1.6" />
@@ -1349,7 +1347,7 @@
               </g>
             </g>
 
-            <!-- SILLA DE MADERA (PARTE DELANTERA: APOYABRAZOS Y PATAS DELANTERAS) -->
+            <!-- SILLA DE MADERA (PARTE DELANTERA) -->
             <g id="chair-front" style="pointer-events: none;">
               <rect x="78" y="308" width="16" height="122" rx="3" fill="url(#woodLight)" stroke="#42220b" stroke-width="1.4" />
               <rect x="266" y="308" width="16" height="122" rx="3" fill="url(#woodLight)" stroke="#42220b" stroke-width="1.4" />
@@ -1418,7 +1416,7 @@
           Que este 2027 llegue cargado de salud, alegría, abundancia y metas cumplidas junto a los tuyos.
         </p>
 
-        <p id="final-author" class="final-author">Con cariño, Tu Familia</p>
+        <p id="final-author" class="final-author">Un fuerte abrazo, Bayron</p>
 
         <div class="final-actions">
           <button id="btn-final-wa" class="btn-wa" type="button">
@@ -1442,26 +1440,27 @@
       'use strict';
 
       /* ========================================================================
-         1. CONFIGURACIÓN, PARÁMETROS URL Y REGLA ESTRICTA DE VISIBILIDAD ADMIN
+         1. CONFIGURACIÓN Y PARÁMETROS URL
          ======================================================================== */
       const DEFAULT_CONFIG = {
         to: 'Mi Querida Familia',
-        from: 'Con todo mi cariño',
+        from: 'Un fuerte abrazo, Bayron',
         initMsg: 'Despidamos juntos todo lo viejo dando 12 golpes al Año Viejo ecuatoriano, uno por cada mes del año, para recibir un 2027 lleno de luz.',
         finalMsg: 'Que este 2027 brille con salud, amor, prosperidad y momentos inolvidables en cada día del nuevo año.',
-        waTemplate: '✨🎆 ¡Te envíe una sorpresa especial de Año Nuevo 2027 para {destinatario}! Quema el Año Viejo y abre tu mensaje aquí: {enlace} — Con cariño, {autor}',
+        waTemplate: '✨🎆 ¡Te envié una sorpresa especial de Año Nuevo 2027 para {destinatario}! Quema el Año Viejo y abre tu mensaje aquí: {enlace} — {autor}',
         fireworkType: 25,
         sfxType: 25,
         animMode: 'respiracion',
         animSpeed: 'normal',
         musicEnabled: true,
         musicTrack: 'anio_viejo_01.ogg',
-        customMusicTrack: ''
+        customMusicTrack: '',
+        allowConfigInShare: true
       };
 
       const urlParams = new URLSearchParams(window.location.search);
-      const CARD_PARAM_KEYS = ['to', 'from', 'init', 'msg', 'fw', 'sfx', 'anim', 'spd', 'm', 'mt', 'mc', 'wa'];
-      const isRecipientMode = CARD_PARAM_KEYS.some((k) => urlParams.has(k));
+      // Si el enlace tiene explícitamente cfg=0, oculta el botón/panel de configuración
+      const hideConfigFromLink = urlParams.get('cfg') === '0';
 
       const config = { ...DEFAULT_CONFIG };
       if (urlParams.has('to')) config.to = urlParams.get('to') || DEFAULT_CONFIG.to;
@@ -1482,6 +1481,7 @@
       if (urlParams.has('m')) config.musicEnabled = urlParams.get('m') !== '0';
       if (urlParams.has('mt')) config.musicTrack = urlParams.get('mt') || DEFAULT_CONFIG.musicTrack;
       if (urlParams.has('mc')) config.customMusicTrack = urlParams.get('mc') || '';
+      if (urlParams.has('cfg')) config.allowConfigInShare = urlParams.get('cfg') !== '0';
 
       const FIREWORK_NAMES = [
         '1. Peonía clásica',
@@ -1609,6 +1609,7 @@
         countdownTimer: null,
         burnStartTime: 0,
         burnDuration: 6200,
+        lastBurnVibeTime: 0,
         fireGlow: 0,
         dpr: Math.min(window.devicePixelRatio || 1, 2),
         w: window.innerWidth,
@@ -1616,11 +1617,54 @@
         reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         musicAudio: null,
         fireworkTimer: 0,
-        nameSparkTimer: 0
+        nameSparkTimer: 0,
+        wakeLock: null
       };
 
       /* ========================================================================
-         3. UTILIDADES UI, PANTALLA COMPLETA Y TOAST
+         3. VIBRACIÓN HÁPTICA Y EJECUCIÓN CONTINUA (WAKE LOCK + AUTO-REANUDACIÓN)
+         ======================================================================== */
+      function triggerVibration(pattern) {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          }
+        } catch (_) {}
+      }
+
+      async function requestWakeLock() {
+        try {
+          if ('wakeLock' in navigator && !state.wakeLock) {
+            state.wakeLock = await navigator.wakeLock.request('screen');
+            state.wakeLock.addEventListener('release', () => {
+              state.wakeLock = null;
+            });
+          }
+        } catch (_) {}
+      }
+
+      function ensureAppAlive() {
+        requestWakeLock();
+        if (audioEngine.ctx && audioEngine.ctx.state === 'suspended') {
+          audioEngine.ctx.resume().catch(() => {});
+        }
+        if ((state.phase === 'burning' || state.phase === 'final') && config.musicEnabled) {
+          if (state.musicAudio && state.musicAudio.paused) {
+            state.musicAudio.play().catch(() => {});
+          }
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          ensureAppAlive();
+        }
+      });
+      window.addEventListener('focus', ensureAppAlive);
+      window.addEventListener('pageshow', ensureAppAlive);
+
+      /* ========================================================================
+         4. UTILIDADES UI, PANTALLA COMPLETA Y TOAST
          ======================================================================== */
       let toastTimer = null;
       function showToast(msg) {
@@ -1652,7 +1696,7 @@
         $('welcome-initial-msg').textContent = config.initMsg;
         $('final-recipient').textContent = config.to;
         $('final-message').textContent = config.finalMsg;
-        $('final-author').textContent = `Con cariño, ${config.from}`;
+        $('final-author').textContent = config.from;
 
         const speedMap = { lenta: '1.75', normal: '1', rapida: '0.55' };
         document.documentElement.style.setProperty('--anim-speed', speedMap[config.animSpeed] || '1');
@@ -1670,7 +1714,7 @@
       }
 
       /* ========================================================================
-         4. MOTOR DE AUDIO POTENTE (WEB AUDIO API + COMPRESOR + 25 SFX + RELOJ)
+         5. MOTOR DE AUDIO POTENTE (WEB AUDIO API + COMPRESOR + 25 SFX + RELOJ)
          ======================================================================== */
       const audioEngine = {
         ctx: null,
@@ -2101,7 +2145,7 @@
       };
 
       /* ========================================================================
-         5. MÚSICA .OGG (INICIA JUSTO AL TERMINAR LA CUENTA REGRESIVA)
+         6. MÚSICA .OGG (INICIA JUSTO AL TERMINAR LA CUENTA REGRESIVA)
          ======================================================================== */
       function startBackgroundMusic() {
         if (!config.musicEnabled) return;
@@ -2114,6 +2158,12 @@
           audio.loop = true;
           audio.volume = 0.62;
           audio.muted = !state.soundEnabled;
+          audio.addEventListener('ended', () => {
+            if (state.phase === 'burning' || state.phase === 'final') {
+              audio.currentTime = 0;
+              audio.play().catch(() => {});
+            }
+          });
           audio.onerror = () => {
             state.musicAudio = null;
           };
@@ -2138,18 +2188,18 @@
       }
 
       /* ========================================================================
-         6. MARCO DE ENREDADERAS ONDULADAS SVG (SIN DISTORSIÓN EN MÓVIL Y PC)
+         7. MARCO DE ENREDADERAS ONDULADAS SVG (FRONDOSO, CON MÁS HOJAS)
          ======================================================================== */
       function buildVinesSVG() {
         const W = Math.max(window.innerWidth, 320);
         const H = Math.max(window.innerHeight, 480);
         vinesSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
 
-        const pad = Math.max(14, Math.min(W, H) * 0.032);
-        const leafPalette = ['#4ea84f', '#388e3c', '#2b7031', '#5eb857', '#1f5727'];
+        const pad = Math.max(12, Math.min(W, H) * 0.028);
+        const leafPalette = ['#57b858', '#449e48', '#2f7d36', '#67c460', '#235e2b', '#3b8d3f'];
 
         const perimeterPoints = [];
-        const steps = 110;
+        const steps = 152;
         const cx = W / 2;
         const cy = H / 2;
         const a = W / 2 - pad;
@@ -2159,10 +2209,10 @@
           const t = (i / steps) * Math.PI * 2;
           const cosT = Math.cos(t);
           const sinT = Math.sin(t);
-          const pow = 0.38;
+          const pow = 0.36;
           const sx = Math.sign(cosT) * Math.pow(Math.abs(cosT), pow);
           const sy = Math.sign(sinT) * Math.pow(Math.abs(sinT), pow);
-          const wave = Math.sin(t * 14) * (pad * 0.42);
+          const wave = Math.sin(t * 16) * (pad * 0.44);
           const px = cx + sx * (a + wave * 0.65);
           const py = cy + sy * (b + wave * 0.65);
           perimeterPoints.push({ x: px, y: py, t });
@@ -2171,8 +2221,8 @@
         const buildStemPath = (offsetScale, phase) => {
           let d = '';
           perimeterPoints.forEach((pt, idx) => {
-            const ox = Math.cos(pt.t * 10 + phase) * offsetScale;
-            const oy = Math.sin(pt.t * 10 + phase) * offsetScale;
+            const ox = Math.cos(pt.t * 11 + phase) * offsetScale;
+            const oy = Math.sin(pt.t * 11 + phase) * offsetScale;
             const x = (pt.x + ox).toFixed(1);
             const y = (pt.y + oy).toFixed(1);
             d += idx === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`;
@@ -2184,45 +2234,62 @@
           <defs>
             <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#2c6b2f" />
-              <stop offset="50%" stop-color="#1c4a22" />
-              <stop offset="100%" stop-color="#3a7d39" />
+              <stop offset="50%" stop-color="#19451f" />
+              <stop offset="100%" stop-color="#3d823c" />
             </linearGradient>
           </defs>
-          <path d="${buildStemPath(4, 0)}" fill="none" stroke="url(#stemGrad)" stroke-width="5.5" stroke-linecap="round" opacity="0.9" />
-          <path d="${buildStemPath(7, 2.2)}" fill="none" stroke="#245c2a" stroke-width="3.2" stroke-linecap="round" opacity="0.82" />
+          <path d="${buildStemPath(4, 0)}" fill="none" stroke="url(#stemGrad)" stroke-width="6" stroke-linecap="round" opacity="0.92" />
+          <path d="${buildStemPath(7.5, 2.1)}" fill="none" stroke="#245c2a" stroke-width="3.4" stroke-linecap="round" opacity="0.85" />
+          <path d="${buildStemPath(2.5, 4.4)}" fill="none" stroke="#3c7d3c" stroke-width="2.2" stroke-linecap="round" opacity="0.72" />
         `;
+
+        const clusterCount = 24;
+        const clusters = Array.from({ length: clusterCount }, () => '');
 
         for (let i = 0; i < perimeterPoints.length - 1; i++) {
           const p = perimeterPoints[i];
           const next = perimeterPoints[i + 1];
           const angle = Math.atan2(next.y - p.y, next.x - p.x) * (180 / Math.PI);
           const side = i % 2 === 0 ? 1 : -1;
-          const size = 12 + ((i * 7) % 11);
-          const color = leafPalette[i % leafPalette.length];
-          const altClass = i % 3 === 0 ? 'alt' : '';
-          const leafAngle = angle + side * (36 + (i % 4) * 9);
-          const delay = ((i % 9) * 0.35).toFixed(2);
+          const size1 = 13 + ((i * 7) % 12);
+          const size2 = 10 + ((i * 5) % 9);
+          const col1 = leafPalette[i % leafPalette.length];
+          const col2 = leafPalette[(i + 2) % leafPalette.length];
+          const leafAngle1 = angle + side * (38 + (i % 4) * 10);
+          const leafAngle2 = angle - side * (46 + (i % 3) * 12);
+          const clusterIdx = Math.floor((i / (perimeterPoints.length - 1)) * clusterCount) % clusterCount;
 
-          html += `
-            <g transform="translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) rotate(${leafAngle.toFixed(1)})">
-              <g class="vine-leaf-sway ${altClass}" style="animation-delay: -${delay}s;">
-                <path d="M0,0 C${size * 0.45},-${size * 0.52} ${size * 1.15},-${size * 0.36} ${size * 1.38},0 C${size * 1.15},${size * 0.36} ${size * 0.45},${size * 0.52} 0,0 Z"
-                      fill="${color}" stroke="#123819" stroke-width="1" />
-                <path d="M2,0 L${(size * 1.15).toFixed(1)},0" stroke="rgba(195,245,175,0.42)" stroke-width="0.9" fill="none" />
-              </g>
+          clusters[clusterIdx] += `
+            <g transform="translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) rotate(${leafAngle1.toFixed(1)})">
+              <path d="M0,0 C${size1 * 0.45},-${size1 * 0.54} ${size1 * 1.16},-${size1 * 0.36} ${size1 * 1.4},0 C${size1 * 1.16},${size1 * 0.36} ${size1 * 0.45},${size1 * 0.54} 0,0 Z"
+                    fill="${col1}" stroke="#103316" stroke-width="0.9" />
+              <path d="M2,0 L${(size1 * 1.15).toFixed(1)},0" stroke="rgba(205,250,185,0.42)" stroke-width="0.85" fill="none" />
             </g>
           `;
 
-          if (i % 13 === 0) {
-            html += `<circle cx="${(p.x + side * 6).toFixed(1)}" cy="${(p.y - side * 5).toFixed(1)}" r="3.4" fill="#ffe073" opacity="0.85" />`;
+          clusters[clusterIdx] += `
+            <g transform="translate(${(p.x + Math.cos(p.t) * 2).toFixed(1)}, ${(p.y + Math.sin(p.t) * 2).toFixed(1)}) rotate(${leafAngle2.toFixed(1)})">
+              <path d="M0,0 C${size2 * 0.42},-${size2 * 0.5} ${size2 * 1.1},-${size2 * 0.34} ${size2 * 1.34},0 C${size2 * 1.1},${size2 * 0.34} ${size2 * 0.42},${size2 * 0.5} 0,0 Z"
+                    fill="${col2}" stroke="#0f2e14" stroke-width="0.85" />
+            </g>
+          `;
+
+          if (i % 10 === 0) {
+            clusters[clusterIdx] += `<circle cx="${(p.x + side * 6).toFixed(1)}" cy="${(p.y - side * 5).toFixed(1)}" r="3.4" fill="#ffe073" opacity="0.88" />`;
           }
         }
+
+        clusters.forEach((content, idx) => {
+          const altClass = idx % 2 === 1 ? 'alt' : '';
+          const delay = (idx * 0.22).toFixed(2);
+          html += `<g class="vine-leaf-sway ${altClass}" style="animation-delay: -${delay}s;">${content}</g>`;
+        });
 
         vinesSvg.innerHTML = html;
       }
 
       /* ========================================================================
-         7. FÍSICA REACTIVA DEL MONIGOTE SENTADO Y BATE PRECISO
+         8. FÍSICA REACTIVA DEL MONIGOTE SENTADO Y BATE PRECISO
          ======================================================================== */
       const spring = {
         headRot: 0, headVel: 0,
@@ -2353,7 +2420,7 @@
       }
 
       /* ========================================================================
-         8. SISTEMAS DE PARTÍCULAS EN CANVAS 2D
+         9. SISTEMAS DE PARTÍCULAS EN CANVAS 2D
          ======================================================================== */
       const stars = [];
       const ambientDust = [];
@@ -2448,7 +2515,7 @@
         }
       }
 
-      function emitBurnParticles(dt, burnProgress) {
+      function emitBurnParticles(dt, burnProgress, now) {
         const rect = monigoteWrapper.getBoundingClientRect();
         const cx = rect.left + rect.width * 0.5;
         const bottomY = rect.top + rect.height * 0.88;
@@ -2460,8 +2527,13 @@
         else if (burnProgress < 0.75) intensity = 1;
         else intensity = Math.max(0.12, 1 - (burnProgress - 0.75) / 0.25);
 
-        state.fireGlow = intensity * (0.75 + Math.sin(performance.now() * 0.025) * 0.18);
+        state.fireGlow = intensity * (0.75 + Math.sin(now * 0.025) * 0.18);
         document.documentElement.style.setProperty('--fire-glow-alpha', state.fireGlow.toFixed(2));
+
+        if (burnProgress > 0.08 && burnProgress < 0.88 && now - state.lastBurnVibeTime > 700) {
+          state.lastBurnVibeTime = now;
+          triggerVibration([45, 35, 75, 45, 55]);
+        }
 
         const flameReach = Math.min(1, burnProgress * 1.65);
         const fireCount = Math.floor(intensity * (state.reducedMotion ? 8 : 26));
@@ -2518,7 +2590,7 @@
       }
 
       /* ========================================================================
-         9. MOTOR DE 25 TIPOS DE FUEGOS PIROTÉCNICOS (CANVAS 2D FULLSCREEN)
+         10. MOTOR DE 25 TIPOS DE FUEGOS PIROTÉCNICOS (CANVAS 2D FULLSCREEN)
          ======================================================================== */
       const FW_PALETTES = [
         ['#ffd94a', '#ff8c1a', '#fff6c2'],
@@ -2826,7 +2898,7 @@
       }
 
       /* ========================================================================
-         10. BUCLE PRINCIPAL DE RENDERIZADO (60 FPS, HIGH-DPI)
+         11. BUCLE PRINCIPAL DE RENDERIZADO (INDEFINIDO HASTA CERRAR NAVEGADOR)
          ======================================================================== */
       let lastFrame = performance.now();
 
@@ -2841,7 +2913,7 @@
         if (state.phase === 'burning') {
           const elapsed = now - state.burnStartTime;
           const p = Math.min(1, elapsed / state.burnDuration);
-          emitBurnParticles(dt, p);
+          emitBurnParticles(dt, p, now);
 
           if (p > 0.18 && !monigoteSvg.classList.contains('burning-stage-1')) {
             monigoteSvg.classList.add('burning-stage-1');
@@ -3145,7 +3217,7 @@
       }
 
       /* ========================================================================
-         11. FLUJO DE ESCENAS: BIENVENIDA -> GOLPES -> CONTEO -> QUEMA -> FINAL
+         12. FLUJO DE ESCENAS: BIENVENIDA -> GOLPES -> CONTEO -> QUEMA -> FINAL
          ======================================================================== */
       function setScene(name) {
         state.phase = name;
@@ -3193,6 +3265,7 @@
 
         swingBatTo(hitX, hitY, () => {
           audioEngine.playHitSound(nextHit);
+          triggerVibration(nextHit === 12 ? [115, 40, 145] : [60, 20, 32]);
           applyImpactImpulse(part, hitX, centerX);
           updateProgressiveDamage(nextHit);
 
@@ -3247,9 +3320,12 @@
         startBackgroundMusic();
         audioEngine.startFireSound();
         state.burnStartTime = performance.now();
+        state.lastBurnVibeTime = state.burnStartTime;
+        triggerVibration([130, 45, 190, 50, 140]);
       }
 
       function finishBurningPhase() {
+        triggerVibration(0);
         audioEngine.stopFireSound();
         setScene('final');
         state.fireworkTimer = 0.05;
@@ -3260,6 +3336,7 @@
 
       function resetExperience() {
         clearTimeout(state.countdownTimer);
+        triggerVibration(0);
         audioEngine.stopFireSound();
         stopBackgroundMusic();
 
@@ -3295,7 +3372,7 @@
       }
 
       /* ========================================================================
-         12. COMPARTIR ENLACE PERSONALIZADO Y WHATSAPP
+         13. COMPARTIR ENLACE PERSONALIZADO Y WHATSAPP
          ======================================================================== */
       function buildShareURL(cfg = config) {
         const base = window.location.origin + window.location.pathname;
@@ -3311,12 +3388,13 @@
         p.set('m', cfg.musicEnabled ? '1' : '0');
         p.set('mt', cfg.musicTrack);
         if (cfg.customMusicTrack) p.set('mc', cfg.customMusicTrack);
+        p.set('cfg', cfg.allowConfigInShare ? '1' : '0');
         p.set('wa', cfg.waTemplate);
         return `${base}?${p.toString()}`;
       }
 
       function shareViaWhatsApp(cfg = config) {
-        const link = isRecipientMode ? window.location.href : buildShareURL(cfg);
+        const link = buildShareURL(cfg);
         const text = (cfg.waTemplate || DEFAULT_CONFIG.waTemplate)
           .replace(/\{destinatario\}/g, cfg.to)
           .replace(/\{autor\}/g, cfg.from)
@@ -3326,10 +3404,10 @@
       }
 
       /* ========================================================================
-         13. PANEL DE ADMINISTRACIÓN (ÚNICAMENTE EN MODO CREADOR)
+         14. PANEL DE ADMINISTRACIÓN (VISIBLE SALVO QUE EL ENLACE TENGA cfg=0)
          ======================================================================== */
       function initAdminModule() {
-        if (isRecipientMode) return;
+        if (hideConfigFromLink) return;
 
         const topControls = $('top-controls');
         const btnAdmin = document.createElement('button');
@@ -3357,8 +3435,8 @@
                 <input id="adm-to" type="text" maxlength="60" />
               </div>
               <div class="form-group">
-                <label for="adm-from">Autor / Remitente</label>
-                <input id="adm-from" type="text" maxlength="60" />
+                <label for="adm-from">Firma final (ej: Un fuerte abrazo, Bayron)</label>
+                <input id="adm-from" type="text" maxlength="80" />
               </div>
               <div class="form-group full">
                 <label for="adm-init">Mensaje inicial (Tarjeta de bienvenida)</label>
@@ -3404,6 +3482,10 @@
                 <label class="checkbox-row">
                   <input id="adm-m" type="checkbox" />
                   <span>Activar música de fondo al terminar la cuenta regresiva</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="adm-cfg" type="checkbox" />
+                  <span>Permitir ver las opciones de configuración en el enlace personalizado</span>
                 </label>
               </div>
             </div>
@@ -3456,6 +3538,7 @@
           $('adm-mt').value = config.musicTrack;
           $('adm-mc').value = config.customMusicTrack;
           $('adm-m').checked = config.musicEnabled;
+          $('adm-cfg').checked = config.allowConfigInShare;
         };
 
         const readFormToConfig = () => {
@@ -3471,6 +3554,7 @@
           config.musicTrack = $('adm-mt').value;
           config.customMusicTrack = $('adm-mc').value.trim();
           config.musicEnabled = $('adm-m').checked;
+          config.allowConfigInShare = $('adm-cfg').checked;
           applyConfigToDOM();
         };
 
@@ -3522,7 +3606,7 @@
       }
 
       /* ========================================================================
-         14. EVENTOS UNIFICADOS Y ARRANQUE
+         15. EVENTOS UNIFICADOS Y ARRANQUE
          ======================================================================== */
       function toggleSound() {
         state.soundEnabled = !state.soundEnabled;
@@ -3536,6 +3620,7 @@
 
       $('btn-open-msg').addEventListener('click', () => {
         requestAppFullscreen();
+        requestWakeLock();
         audioEngine.init();
         setScene('hitting');
       });
@@ -3544,6 +3629,8 @@
 
       $('btn-final-wa').addEventListener('click', () => shareViaWhatsApp(config));
       $('btn-repeat').addEventListener('click', () => {
+        requestAppFullscreen();
+        requestWakeLock();
         audioEngine.init();
         resetExperience();
       });
