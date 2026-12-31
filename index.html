@@ -1440,14 +1440,14 @@
       'use strict';
 
       /* ========================================================================
-         1. CONFIGURACIÓN Y PARÁMETROS URL
+         1. CONFIGURACIÓN Y PARÁMETROS URL (CON EMOTICONES UNICODE SEGUROS)
          ======================================================================== */
       const DEFAULT_CONFIG = {
         to: 'Mi Querida Familia',
         from: 'Un fuerte abrazo, Bayron',
         initMsg: 'Despidamos juntos todo lo viejo dando 12 golpes al Año Viejo ecuatoriano, uno por cada mes del año, para recibir un 2027 lleno de luz.',
         finalMsg: 'Que este 2027 brille con salud, amor, prosperidad y momentos inolvidables en cada día del nuevo año.',
-        waTemplate: '✨🎆 ¡Te envié una sorpresa especial de Año Nuevo 2027 para {destinatario}! Quema el Año Viejo y abre tu mensaje aquí: {enlace} — {autor}',
+        waTemplate: '\u2728\uD83C\uDF86 ¡Te envié una sorpresa especial de Año Nuevo 2027 para {destinatario}! Quema el Año Viejo y abre tu mensaje aquí:\n{enlace}\n\n\uD83D\uDD25 {autor}',
         fireworkType: 25,
         sfxType: 25,
         animMode: 'respiracion',
@@ -1459,7 +1459,6 @@
       };
 
       const urlParams = new URLSearchParams(window.location.search);
-      // Si el enlace tiene explícitamente cfg=0, oculta el botón/panel de configuración
       const hideConfigFromLink = urlParams.get('cfg') === '0';
 
       const config = { ...DEFAULT_CONFIG };
@@ -1710,7 +1709,7 @@
       function updateSoundIcons() {
         $('icon-sound-on').style.display = state.soundEnabled ? 'block' : 'none';
         $('icon-sound-off').style.display = state.soundEnabled ? 'none' : 'block';
-        $('btn-welcome-sound').textContent = state.soundEnabled ? '🔊 Sonido: Activado' : '🔇 Sonido: Silenciado';
+        $('btn-welcome-sound').textContent = state.soundEnabled ? '\uD83D\uDD0A Sonido: Activado' : '\uD83D\uDD07 Sonido: Silenciado';
       }
 
       /* ========================================================================
@@ -3372,10 +3371,10 @@
       }
 
       /* ========================================================================
-         13. COMPARTIR ENLACE PERSONALIZADO Y WHATSAPP
+         13. COMPARTIR ENLACE PERSONALIZADO Y WHATSAPP (MÉTODO COMPATIBLE UTF-8)
          ======================================================================== */
       function buildShareURL(cfg = config) {
-        const base = window.location.origin + window.location.pathname;
+        const base = window.location.href.split('#')[0].split('?')[0];
         const p = new URLSearchParams();
         p.set('to', cfg.to);
         p.set('from', cfg.from);
@@ -3389,18 +3388,29 @@
         p.set('mt', cfg.musicTrack);
         if (cfg.customMusicTrack) p.set('mc', cfg.customMusicTrack);
         p.set('cfg', cfg.allowConfigInShare ? '1' : '0');
-        p.set('wa', cfg.waTemplate);
+        if (cfg.waTemplate && cfg.waTemplate !== DEFAULT_CONFIG.waTemplate) {
+          p.set('wa', cfg.waTemplate);
+        }
         return `${base}?${p.toString()}`;
       }
 
       function shareViaWhatsApp(cfg = config) {
         const link = buildShareURL(cfg);
-        const text = (cfg.waTemplate || DEFAULT_CONFIG.waTemplate)
+        const rawText = (cfg.waTemplate || DEFAULT_CONFIG.waTemplate)
           .replace(/\{destinatario\}/g, cfg.to)
           .replace(/\{autor\}/g, cfg.from)
           .replace(/\{enlace\}/g, link);
-        const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+        let text = rawText;
+        try {
+          encodeURIComponent(rawText);
+        } catch (_) {
+          text = rawText.replace(/[\uD800-\uDFFF]/g, '');
+        }
+
+        // Uso directo de api.whatsapp.com/send/?text= (evita corrupción de emoticones en wa.me)
+        const waUrl = 'https://api.whatsapp.com/send/?text=' + encodeURIComponent(text);
+        window.open(waUrl, '_blank');
       }
 
       /* ========================================================================
@@ -3575,14 +3585,14 @@
         $('adm-apply').addEventListener('click', () => {
           readFormToConfig();
           $('adm-link-out').value = buildShareURL(config);
-          showToast('Configuración aplicada ✨');
+          showToast('Configuración aplicada \u2728');
         });
 
         $('adm-gen').addEventListener('click', () => {
           readFormToConfig();
           const url = buildShareURL(config);
           $('adm-link-out').value = url;
-          showToast('Enlace personalizado generado 🔗');
+          showToast('Enlace personalizado generado \uD83D\uDD17');
         });
 
         $('adm-copy').addEventListener('click', async () => {
@@ -3591,11 +3601,11 @@
           $('adm-link-out').value = url;
           try {
             await navigator.clipboard.writeText(url);
-            showToast('Enlace copiado al portapapeles 📋');
+            showToast('Enlace copiado al portapapeles \uD83D\uDCCB');
           } catch (_) {
             $('adm-link-out').select();
             document.execCommand('copy');
-            showToast('Enlace copiado 📋');
+            showToast('Enlace copiado \uD83D\uDCCB');
           }
         });
 
